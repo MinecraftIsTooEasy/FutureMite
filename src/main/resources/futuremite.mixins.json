@@ -14,6 +14,7 @@
     "block.BlockWallMixin",
     "block.canBePlacedOnBlockMixin",
     "entity.EntityEnderPearlMixin",
+    "entity.EntityLivingBaseMixin",
     "entity.EntityItemMixin",
     "entity.EntityMixin",
     "entity.EntityPlayerMPMixin",

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/template_sculk_shrieker",
+  "textures": {
+    "bottom": "futuremite:block/sculk_shrieker_bottom",
+    "inner_top": "futuremite:block/sculk_shrieker_inner_top",
+    "particle": "futuremite:block/sculk_shrieker_bottom",
+    "side": "futuremite:block/sculk_shrieker_side",
+    "top": "futuremite:block/sculk_shrieker_top"
+  }
+}

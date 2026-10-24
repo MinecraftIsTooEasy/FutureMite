@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "futuremite:block/reinforced_deepslate_bottom",
+    "side": "futuremite:block/reinforced_deepslate_side",
+    "top": "futuremite:block/reinforced_deepslate_top"
+  }
+}

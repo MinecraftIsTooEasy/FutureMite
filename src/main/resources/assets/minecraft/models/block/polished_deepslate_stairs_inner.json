@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "futuremite:block/polished_deepslate",
+    "side": "futuremite:block/polished_deepslate",
+    "top": "futuremite:block/polished_deepslate"
+  }
+}

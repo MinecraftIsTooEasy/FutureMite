@@ -16,52 +16,20 @@ import static com.github.fly6ird.futuremite.blocks.Blocks.getNextBlockID;
 import static net.xiaoyu233.fml.reload.utils.IdUtil.getNextItemID;
 
 public class TreeHelper {
-    private static class WoodProfile {
-        final float logHardness;
-        final float logResistance;
-        final float plankHardness;
-        final float plankResistance;
-        final float doorHardness;
-        final float doorResistance;
-        final float trapDoorHardness;
-        final float trapDoorResistance;
-        final float leavesHardness;
-        final float saplingHardness;
-
-        private WoodProfile(
-            float logHardness,
-            float logResistance,
-            float plankHardness,
-            float plankResistance,
-            float doorHardness,
-            float doorResistance,
-            float trapDoorHardness,
-            float trapDoorResistance,
-            float leavesHardness,
-            float saplingHardness
-        ) {
-            this.logHardness = logHardness;
-            this.logResistance = logResistance;
-            this.plankHardness = plankHardness;
-            this.plankResistance = plankResistance;
-            this.doorHardness = doorHardness;
-            this.doorResistance = doorResistance;
-            this.trapDoorHardness = trapDoorHardness;
-            this.trapDoorResistance = trapDoorResistance;
-            this.leavesHardness = leavesHardness;
-            this.saplingHardness = saplingHardness;
-        }
-    }
-
+    private static final float WOOD_HARDNESS = 2.0F;
+    private static final float WOOD_RESISTANCE = 3.0F;
+    private static final float DOOR_HARDNESS = 3.0F;
+    private static final float LEAVES_HARDNESS = 0.2F;
 
     public final String id;
     public final BlockModLog Log;
     public final BlockModWoodPlanks Planks;
     public final BlockModLeaves Leaves;
+    public final BlockBamboo Bamboo;
     public final Block Stairs;
     public final BlockModWoodSlab SingleSlab;
     public final BlockDoubleSlab DoubleSlab;
-    public final BlockModSapling Sapling = new BlockModSapling(getNextBlockID(), this);
+    public final BlockModSapling Sapling;
     public final DoorBlock Door = new DoorBlock(getNextBlockID(), Material.wood, () -> this.ItemDoor);
     public final DoorItem ItemDoor = new DoorItem(getNextItemID(), Material.wood, () -> this.Door);
     public final BlockModTrapDoor TrapDoor;
@@ -76,13 +44,17 @@ public class TreeHelper {
 
     public TreeHelper(String id) {
         this.id = id;
+        this.Sapling = id.equals("bamboo")
+                ? new BlockBambooSapling(getNextBlockID(), this)
+                : new BlockModSapling(getNextBlockID(), this);
         this.Log = new BlockModLog(getNextBlockID(), id);
         this.Planks = new BlockModWoodPlanks(getNextBlockID(), id);
         this.Stairs = (new BlockModStairs(getNextBlockID(), this.Planks, 0));
-        this.SingleSlab = (new BlockModWoodSlab(getNextBlockID(), this.Planks, 0, id));
+        this.SingleSlab = new BlockModWoodSlab(getNextBlockID(), this.Planks, 0);
         this.DoubleSlab = (new BlockDoubleSlab(getNextBlockID(), this.SingleSlab));
         this.TrapDoor = (new BlockModTrapDoor(getNextBlockID(), id, Planks));
-        this.Leaves = new BlockModLeaves(getNextBlockID(), id, this);
+        this.Leaves = id.equals("bamboo") ? null : new BlockModLeaves(getNextBlockID(), id, this);
+        this.Bamboo = id.equals("bamboo") ? new BlockBamboo(getNextBlockID()) : null;
         this.StrippedLog = new BlockStrippedLog(getNextBlockID(), id);
         this.StrippedWood = new BlockStrippedWood(getNextBlockID(), id);
         this.Fence = new BlockModFence(getNextBlockID(), id, this.Planks);
@@ -102,10 +74,19 @@ public class TreeHelper {
         this.DoubleSlab.setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
         this.Fence.setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
 
-        this.Leaves.setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
-        this.Sapling.setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
+        if (this.Leaves != null) {
+            this.Leaves.setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
+        }
+        if (!isBamboo()) {
+            this.Sapling.setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
+        } else {
+            // Keep the legacy block slot for save compatibility without exposing a second item.
+            this.Sapling.setCreativeTab(null);
+        }
 
-        this.Door.setCreativeTab(FutureMITECreativeTabs.tabRedstoneBlocks);
+        // A door block is only one runtime half of a placed door. Only the
+        // corresponding DoorItem belongs in the creative inventory.
+        this.Door.setCreativeTab(null);
         this.TrapDoor.setCreativeTab(FutureMITECreativeTabs.tabRedstoneBlocks);
         this.FenceGate.setCreativeTab(FutureMITECreativeTabs.tabRedstoneBlocks);
         this.ItemDoor.setCreativeTab(FutureMITECreativeTabs.tabRedstoneBlocks);
@@ -115,35 +96,28 @@ public class TreeHelper {
         this.FlintStrippedWorkbench.setCreativeTab(FutureMITECreativeTabs.tabFunctionalBlocks);
         this.ObsidianStrippedWorkbench.setCreativeTab(FutureMITECreativeTabs.tabFunctionalBlocks);
 
-        applyWoodProfile(getProfile(id));
+        applyWoodProperties();
     }
 
-    private WoodProfile getProfile(String id) {
-        // 1.21.1 baseline for wood family: logs/stems and planks are 2.0, leaves 0.2, sapling/propagule 0.0.
-        // Explosion resistance in this codebase is expressed separately, keep a consistent 3.0 for plank family.
-        if ("mangrove".equals(id) || "bamboo".equals(id) || "cherry".equals(id)) {
-            return new WoodProfile(2.0F, 3.0F, 2.0F, 3.0F, 3.0F, 3.0F, 3.0F, 3.0F, 0.2F, 0.0F);
+    private void applyWoodProperties() {
+        this.Log.setHardness(WOOD_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+        this.StrippedLog.setHardness(WOOD_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+        this.StrippedWood.setHardness(WOOD_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+
+        this.Planks.setHardness(WOOD_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+        this.Stairs.setHardness(WOOD_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+        this.SingleSlab.setHardness(WOOD_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+        this.DoubleSlab.setHardness(WOOD_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+        this.Fence.setHardness(WOOD_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+        this.FenceGate.setHardness(WOOD_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+
+        this.Door.setHardness(DOOR_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+        this.TrapDoor.setHardness(DOOR_HARDNESS).setResistance(WOOD_RESISTANCE).setStepSound(Blocks.stepSoundWood);
+
+        if (this.Leaves != null) {
+            this.Leaves.setHardness(LEAVES_HARDNESS).setStepSound(Block.soundGrassFootstep);
         }
-        return new WoodProfile(2.0F, 3.0F, 2.0F, 3.0F, 3.0F, 3.0F, 3.0F, 3.0F, 0.2F, 0.0F);
-    }
-
-    private void applyWoodProfile(WoodProfile profile) {
-        this.Log.setHardness(profile.logHardness).setResistance(profile.logResistance).setStepSound(Blocks.stepSoundWood);
-        this.StrippedLog.setHardness(profile.logHardness).setResistance(profile.logResistance).setStepSound(Blocks.stepSoundWood);
-        this.StrippedWood.setHardness(profile.logHardness).setResistance(profile.logResistance).setStepSound(Blocks.stepSoundWood);
-
-        this.Planks.setHardness(profile.plankHardness).setResistance(profile.plankResistance).setStepSound(Blocks.stepSoundWood);
-        this.Stairs.setHardness(profile.plankHardness).setResistance(profile.plankResistance).setStepSound(Blocks.stepSoundWood);
-        this.SingleSlab.setHardness(profile.plankHardness).setResistance(profile.plankResistance).setStepSound(Blocks.stepSoundWood);
-        this.DoubleSlab.setHardness(profile.plankHardness).setResistance(profile.plankResistance).setStepSound(Blocks.stepSoundWood);
-        this.Fence.setHardness(profile.plankHardness).setResistance(profile.plankResistance).setStepSound(Blocks.stepSoundWood);
-        this.FenceGate.setHardness(profile.plankHardness).setResistance(profile.plankResistance).setStepSound(Blocks.stepSoundWood);
-
-        this.Door.setHardness(profile.doorHardness).setResistance(profile.doorResistance).setStepSound(Blocks.stepSoundWood);
-        this.TrapDoor.setHardness(profile.trapDoorHardness).setResistance(profile.trapDoorResistance).setStepSound(Blocks.stepSoundWood);
-
-        this.Leaves.setHardness(profile.leavesHardness).setStepSound(Block.soundGrassFootstep);
-        this.Sapling.setHardness(profile.saplingHardness).setStepSound(Block.soundGrassFootstep);
+        this.Sapling.setHardness(0.0F).setStepSound(Block.soundGrassFootstep);
     }
 
     public void registerRecipes(RecipeRegistryEvent register) {
@@ -198,25 +172,38 @@ public class TreeHelper {
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, "futuremite:planks/" + id, "planks." + id, this.Planks);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, this.DoubleSlab);
         registerModItemBlocks(registryEvent, this.SingleSlab, id);
-        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, "futuremite:doors/" + id, id + "_door", this.Door);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact,
+                "futuremite:doors/" + id, "doors." + id, this.Door);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, id, "log." + id + "_log", this.Log); this.Log.setUnlocalizedName("log." + id + "_log");
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, "stripped_" + id, "log.stripped_" + id + "_log", this.StrippedLog);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, "futuremite:log/stripped_" + id + "_side", "log.stripped_" + id + "_wood", this.StrippedWood);
-        registerModItemBlocks(registryEvent, this.Leaves, "leaves." + id);
+        if (this.Leaves != null) {
+            registerModItemBlocks(registryEvent, this.Leaves, "leaves." + id);
+        }
         registerModItemBlocks(registryEvent, this.Stairs, "stairs." + id);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, this.TrapDoor);
-        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, "futuremite:sapling/" + id + "_sapling", id + "_sapling", this.Sapling);
+        if (!isBamboo()) {
+            registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, "futuremite:sapling/" + id + "_sapling", id + "_sapling", this.Sapling);
+        }
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, "futuremite:planks/" + id, "fences." + id, this.Fence);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, "futuremite:planks/" + id, "fence_gates." + id, this.FenceGate);
         for (WorkbenchBlock workbenchBlock : new WorkbenchBlock[]{FlintWorkbench, ObsidianWorkbench, FlintStrippedWorkbench, ObsidianStrippedWorkbench})
             registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, workbenchBlock);
-        Item.itemsList[this.SingleSlab.blockID] = (new ItemSlab(this.SingleSlab, this.DoubleSlab, false));
-        Item.itemsList[this.DoubleSlab.blockID] = (new ItemSlab(this.SingleSlab, this.DoubleSlab, true));
-        Item.itemsList[this.Leaves.blockID] = (new ItemModLeaves(this.Leaves));
+        Item.itemsList[this.SingleSlab.blockID] = new ItemSlab(this.SingleSlab, this.DoubleSlab, false)
+                .setMaxStackSize(this.SingleSlab.getItemStackLimit());
+        Item.itemsList[this.DoubleSlab.blockID] = new ItemSlab(this.SingleSlab, this.DoubleSlab, true)
+                .setMaxStackSize(this.DoubleSlab.getItemStackLimit());
+        if (this.Leaves != null) {
+            Item.itemsList[this.Leaves.blockID] = (new ItemModLeaves(this.Leaves));
+        }
     }
 
     public void registerModItemBlocks(ItemRegistryEvent registryEvent, Block block, String name) {
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, block);
         block.setUnlocalizedName(name);
+    }
+
+    private boolean isBamboo() {
+        return this.Bamboo != null;
     }
 }

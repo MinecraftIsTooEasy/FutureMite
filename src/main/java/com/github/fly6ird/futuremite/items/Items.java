@@ -49,6 +49,8 @@ public class Items extends Item {
 
     public static final Item woodChips = (new ItemWoodChips(getNextItemID(), Material.wood, "futuremite:wood_chips")).setUnlocalizedName("woodChips").setCreativeTab(FutureMITECreativeTabs.tabItem);
 
+    public static final ItemBamboo bamboo = new ItemBamboo(getNextItemID(), Blocks.bamboo.Bamboo);
+
     protected Items(int id, Material material, String texture) {
         super(id, material, texture);
     }
@@ -87,6 +89,8 @@ public class Items extends Item {
         event.register(FutureMITEStart.NameSpaceCompact, prismarineCrystals);
 
         event.register(FutureMITEStart.NameSpaceCompact, woodChips);
+
+        event.register(FutureMITEStart.NameSpaceCompact, "futuremite:bamboo", "futuremite.bamboo", bamboo);
 
         event.register(FutureMITEStart.NameSpaceCompact, armorStand);
 

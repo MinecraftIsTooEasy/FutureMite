@@ -1,10 +1,22 @@
 # FutureMITE 更新日志
 
-**Future-MITE** 是一款基于 **FishModLoader 3.4.1** 开发的模组，旨在移植高版本的内容到 MITE。它的前身是 BetterMite，现在正式更名为了 Future-MITE。
+**Future-MITE** 是一款基于 **MITE 1.6.4 / FishModLoader** 开发的模组，旨在将高版本内容移植到 MITE。它的前身是 BetterMite，现在正式更名为了 Future-MITE。
 
 ## 版本要求
 
-- **V1.x**：FML 3.4.1，锈铁核心 1.3.8，waila 2.0.0（非必须，仅用来显示营火的特殊信息）
+- **开发环境**：FishModLoader 3.4.3、RustedIronCore 1.5.7。
+- **运行依赖**：FishModLoader（模组配置声明最低 3.2.1）、RustedIronCore 1.5.7 或更新版本。
+- **可选兼容**：Waila 2.0.8，用于显示营火和竹子的额外信息；安装 OhMyCommands 时可使用古城定位适配。
+
+---
+
+## FutureMITE-Alpha1.1.3
+
+### 新增内容
+- 移植深暗之域与远古城市内容。
+- 远古城市结构与幽匿区域可在地下世界生成，并加入坚守者及其动画、音效和音波攻击效果。
+- 补齐 16 种染色床的物品模型、床面贴图、世界渲染和对应配方。
+- 为命令方块、拼图方块和结构方块接入高版本方块状态及模型资源。
 
 ---
 

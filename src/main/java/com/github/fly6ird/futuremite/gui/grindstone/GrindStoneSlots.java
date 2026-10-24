@@ -35,7 +35,7 @@ public class GrindStoneSlots extends InventoryBasic {
 
     //槽位的实例化
     public GrindStoneSlots(IInventory iInventory) {
-        super("GrindStone", true, 2);
+        super("GrindStone", true, slotSize);
         //par3 为槽的数量
         if (iInventory instanceof TileEntityGrindstone) {
             this.tileEntityGrindStone = (TileEntityGrindstone) iInventory;

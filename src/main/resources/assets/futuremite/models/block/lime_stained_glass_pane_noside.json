@@ -1,0 +1,6 @@
+{
+  "parent": "futuremite:block/template_glass_pane_noside",
+  "textures": {
+    "pane": "futuremite:block/lime_stained_glass"
+  }
+}

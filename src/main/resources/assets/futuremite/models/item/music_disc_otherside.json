@@ -1,0 +1,6 @@
+{
+  "parent": "futuremite:item/template_music_disc",
+  "textures": {
+    "layer0": "futuremite:item/music_disc_otherside"
+  }
+}

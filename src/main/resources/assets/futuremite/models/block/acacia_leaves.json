@@ -1,0 +1,6 @@
+{
+  "parent": "futuremite:block/leaves",
+  "textures": {
+    "all": "futuremite:block/acacia_leaves"
+  }
+}

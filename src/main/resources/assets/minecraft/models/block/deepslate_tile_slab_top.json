@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "futuremite:block/deepslate_tiles",
+    "side": "futuremite:block/deepslate_tiles",
+    "top": "futuremite:block/deepslate_tiles"
+  }
+}

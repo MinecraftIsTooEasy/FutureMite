@@ -21,6 +21,8 @@ public class BlockModLeaves extends BlockLeavesBase {
         this.setCreativeTab(FutureMITECreativeTabs.tabBlock);
         this.setUnlocalizedName(id);
         this.setCushioning(0.8F);
+        // MITE's tree leaves use a five-item stack limit.
+        this.setMaxStackSize(5);
         this.treeHelper = treeHelper;
     }
 

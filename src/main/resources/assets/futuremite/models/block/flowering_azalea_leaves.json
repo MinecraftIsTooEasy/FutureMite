@@ -1,0 +1,6 @@
+{
+  "parent": "futuremite:block/cube_all",
+  "textures": {
+    "all": "futuremite:block/flowering_azalea_leaves"
+  }
+}

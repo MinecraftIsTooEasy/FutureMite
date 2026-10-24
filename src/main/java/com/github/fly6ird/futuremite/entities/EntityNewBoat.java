@@ -235,40 +235,45 @@ public class EntityNewBoat extends Entity {
      * Called when the entity is attacked.
      */
     public EntityDamageResult attackEntityFrom(Damage damage) {
-        DamageSource source = damage.getSource();
-
-        if (this.isEntityInvulnerable()) {
+        EntityDamageResult result = super.attackEntityFrom(damage);
+        if (result == null) {
             return null;
-        } else if (!this.worldObj.isRemote && !this.isDead) {
-            if (source instanceof EntityDamageSourceIndirect && source.getResponsibleEntity() != null && this.isPassenger(source.getResponsibleEntity())) {
-                return null;
-            }
-            this.setForwardDirection(-this.getForwardDirection());
-            this.setTimeSinceHit(10);
-            this.setDamageTaken(this.getDamageTaken() + damage.getAmount() * 10.0F);
-            this.setBeenAttacked();
-            boolean flag = source.getResponsibleEntity() instanceof EntityPlayer && ((EntityPlayer) source.getResponsibleEntity()).capabilities.isCreativeMode;
-
-            if (flag || this.getDamageTaken() > 40.0F) {
-                if (!flag && this.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot")) {
-				/*	ItemStack boat = getBoatDrop();
-					if (this.entityName != null) {
-						boat.setStackDisplayName(this.entityName);
-					}*/
-                    dropItemStack(boatInfo.getBoatItem(), 1);
-				/*	if (this instanceof EntityNewBoatWithChest ) {
-						this.dropItem(Item.getItem(Block.chest), 1);
-					}*/
-                }
-
-                this.setDead();
-            }
-
-            //return true;
-        } else {
-            //return true;
         }
-        return null;
+
+        DamageSource source = damage.getSource();
+        if (source instanceof EntityDamageSourceIndirect
+                && source.getResponsibleEntity() != null
+                && this.isPassenger(source.getResponsibleEntity())) {
+            return null;
+        }
+
+        if (this.worldObj.isRemote || this.isDead) {
+            return result;
+        }
+
+        float damageTaken = damage.getAmount() * 10.0F;
+        if (damageTaken <= 0.0F) {
+            return result;
+        }
+
+        this.setForwardDirection(-this.getForwardDirection());
+        this.setTimeSinceHit(10);
+        result.setEntityWasAffected();
+        result.startTrackingHealth(this.getDamageTaken());
+        this.setDamageTaken(this.getDamageTaken() + damageTaken);
+        result.finishTrackingHealth(this.getDamageTaken());
+        this.setBeenAttacked();
+
+        boolean creative = source.getResponsibleEntity() instanceof EntityPlayer
+                && ((EntityPlayer) source.getResponsibleEntity()).capabilities.isCreativeMode;
+        if (creative || this.getDamageTaken() > 40.0F) {
+            if (!creative && this.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot")) {
+                dropItemStack(boatInfo.getBoatItem(), 1);
+            }
+            this.setDead();
+            result.setEntityWasDestroyed();
+        }
+        return result;
     }
 
     public void setDead() {

@@ -1,0 +1,7 @@
+{
+  "parent": "futuremite:block/template_glass_pane_side",
+  "textures": {
+    "edge": "futuremite:block/orange_stained_glass_pane_top",
+    "pane": "futuremite:block/orange_stained_glass"
+  }
+}

@@ -10,7 +10,7 @@ import java.util.Arrays;
 public class TileEntityGrindstone extends TileEntity implements ISidedInventory {
     private static final int[] slots_top = new int[]{0};
 
-    private static final int[] slots_bottom = new int[]{1};
+    private static final int[] slots_bottom = new int[]{2};
 
     private static final int[] slots_sides = new int[]{1};
 
@@ -28,7 +28,7 @@ public class TileEntityGrindstone extends TileEntity implements ISidedInventory 
     }
 
     public int getSizeInventory() {
-        return 2;
+        return this.items.length;
     }
 
 
@@ -49,7 +49,7 @@ public class TileEntityGrindstone extends TileEntity implements ISidedInventory 
     }
 
     public boolean canExtractItem(int par1, ItemStack par2ItemStack, int par3) {
-        if (par3 == 0 && par1 == 1)
+        if (par3 == 0 && par1 == 2)
             return (!(par2ItemStack.getItem() instanceof ItemNugget) && par2ItemStack.getItem() != Item.potion);
         return true;
     }
@@ -57,22 +57,6 @@ public class TileEntityGrindstone extends TileEntity implements ISidedInventory 
     //如果槽位上有东西  就进行xxx操作
     public void updateEntity() {
         this.slots.updateInfo();
-        if (!(getWorldObj()).isRemote) {
-            ItemStack[] inputStack = {this.slots.getInPutStack(0), this.slots.getInPutStack(1)};
-            if (inputStack[0] != null || inputStack[1] != null)
-                input(inputStack);
-            ItemStack outputStack = this.slots.getOutPutStack();
-            if (outputStack != null)
-                output(outputStack);
-        }
-    }
-
-    public void output(ItemStack outputStack) {
-
-    }
-
-    public void input(ItemStack[] inputStack) {
-
     }
 
     public ItemStack getStackInSlot(int i) {
@@ -138,7 +122,10 @@ public class TileEntityGrindstone extends TileEntity implements ISidedInventory 
     }
 
     public boolean isItemValidForSlot(int var1, ItemStack var2) {
-        return this.slots.isItemValidForSlot(var1, var2);
+        if (var1 < 0 || var1 >= 2 || var2 == null) {
+            return false;
+        }
+        return this.slots.getInPut(var1).isItemValid(var2);
     }
 
     public void dropAllItems() {

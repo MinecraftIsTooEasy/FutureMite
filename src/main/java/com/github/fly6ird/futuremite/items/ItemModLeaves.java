@@ -8,6 +8,8 @@ import net.minecraft.*;
 public class ItemModLeaves extends ItemBlock {
     public ItemModLeaves(Block block) {
         super(block);
+        // ItemBlock replacement must preserve the MITE leaves limit.
+        this.setMaxStackSize(block.getItemStackLimit());
         this.setCreativeTab(FutureMITECreativeTabs.tabBlock);
     }
 

@@ -44,15 +44,23 @@ public abstract class BiomeDecoratorMixin {
 
     @Inject(method = {"<init>(Lnet/minecraft/BiomeGenBase;)V"}, at = {@At("RETURN")})
     public void BiomeDecorator(CallbackInfo callbackInfo) {
-        this.sweetBerruGen = new WorldGeneratorPlant(Blocks.sweetBerryBush.blockID);//实例化甜果丛
-        this.bigGrassGen = new WorldGeneratorPlant(Blocks.bigGrass.blockID);
-        this.fernGen = new WorldGeneratorPlant(Blocks.tallGrass.blockID);
         this.flowersExtendPerChunk = 2;
+    }
+
+    @Unique
+    private void ensurePlantGenerators() {
+        if (this.sweetBerruGen == null) {
+            this.sweetBerruGen = new WorldGeneratorPlant(Blocks.sweetBerryBush.blockID);
+            this.bigGrassGen = new WorldGeneratorPlant(Blocks.bigGrass.blockID);
+            this.fernGen = new WorldGeneratorPlant(Blocks.tallGrass.blockID);
+        }
     }
 
 
     @Inject(method = {"decorate(Lnet/minecraft/World;Ljava/util/Random;II)V"}, at = {@At(value = "INVOKE", target = "Lnet/minecraft/BiomeDecorator;decorate()V", shift = At.Shift.AFTER)})
     private void Injector_world_decorate(CallbackInfo ci) {
+
+        this.ensurePlantGenerators();
 
         int var3 = this.chunk_X + this.randomGenerator.nextInt(16) + 8;
         int var4 = this.randomGenerator.nextInt(128);

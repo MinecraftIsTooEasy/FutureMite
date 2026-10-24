@@ -4,7 +4,9 @@ import com.github.fly6ird.futuremite.events.listener.*;
 import moddedmite.rustedironcore.api.event.Handlers;
 
 public class FutureMITEEventRIC extends Handlers {
+
     public static void register() {
+        Crafting.register(new BedCraftingRegistry());
         EntityTracker.register(new EntityTrackerRegistry());
         ArmorModel.register(new ArmorModelListener());
         LootTable.register(new LootTableRegistry());

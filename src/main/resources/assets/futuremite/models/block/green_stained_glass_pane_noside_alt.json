@@ -1,0 +1,6 @@
+{
+  "parent": "futuremite:block/template_glass_pane_noside_alt",
+  "textures": {
+    "pane": "futuremite:block/green_stained_glass"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        { "model": "futuremite:block/bamboo1_age0" },
+        { "model": "futuremite:block/bamboo2_age0" },
+        { "model": "futuremite:block/bamboo3_age0" },
+        { "model": "futuremite:block/bamboo4_age0" }
+      ],
+      "when": { "age": "0" }
+    },
+    {
+      "apply": [
+        { "model": "futuremite:block/bamboo1_age1" },
+        { "model": "futuremite:block/bamboo2_age1" },
+        { "model": "futuremite:block/bamboo3_age1" },
+        { "model": "futuremite:block/bamboo4_age1" }
+      ],
+      "when": { "age": "1" }
+    },
+    {
+      "apply": { "model": "futuremite:block/bamboo_small_leaves" },
+      "when": { "leaves": "small" }
+    },
+    {
+      "apply": { "model": "futuremite:block/bamboo_large_leaves" },
+      "when": { "leaves": "large" }
+    }
+  ]
+}

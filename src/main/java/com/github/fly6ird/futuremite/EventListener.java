@@ -4,8 +4,8 @@ import com.github.fly6ird.futuremite.blocks.Blocks;
 import com.github.fly6ird.futuremite.entities.*;
 import com.github.fly6ird.futuremite.items.Items;
 import com.github.fly6ird.futuremite.render.RenderCampfireTileEntity;
-import com.github.fly6ird.futuremite.render.RenderGrindstoneTileEntity;
 import com.github.fly6ird.futuremite.render.entity.*;
+import com.github.fly6ird.futuremite.sound.BambooSounds;
 import com.github.fly6ird.futuremite.tileentities.TileEntityBarrel;
 import com.github.fly6ird.futuremite.tileentities.TileEntityCampfire;
 import com.github.fly6ird.futuremite.tileentities.TileEntityGrindstone;
@@ -68,6 +68,8 @@ public class EventListener {
 
     @Subscribe
     public void onSoundsRegister(SoundsRegisterEvent event) {
+        BambooSounds.register(event);
+
         event.registerSound(barrelOpen, 2);
         event.registerSound(barrelClose);
 
@@ -127,7 +129,6 @@ public class EventListener {
 
     @Subscribe
     public void onTileEntityRendererRegister(TileEntityRendererRegisterEvent event) {
-        event.register(TileEntityGrindstone.class, new RenderGrindstoneTileEntity());
         event.register(TileEntityCampfire.class, new RenderCampfireTileEntity());
     }
 

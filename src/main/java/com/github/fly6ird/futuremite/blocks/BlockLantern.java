@@ -11,8 +11,9 @@ public class BlockLantern extends Block {
     Icon blocklantern;
     Icon itemlantern;
 
-    protected BlockLantern(int par1, Material material) {
+    protected BlockLantern(int par1, Material material, String textureName) {
         super(par1, material, new BlockConstants().setNotAlwaysLegal().setNeverHidesAdjacentFaces());
+        this.setTextureName(textureName);
         this.setLightValue(1.0f);
         this.setHardness(0.5f);
         this.setMinHarvestLevel(1);
@@ -71,6 +72,12 @@ public class BlockLantern extends Block {
 
     @Override
     public int getRenderType() {
+        // The soul lantern has the modern vanilla blockstate/model contract.
+        // Let RIC own that JSON path instead of sending it through the old
+        // hand-built lantern geometry used by the extra MITE lanterns.
+        if ("soul_lantern".equals(this.getTextureName())) {
+            return 0;
+        }
         return RenderTypes.lanternRenderType;
     }
 
@@ -89,6 +96,15 @@ public class BlockLantern extends Block {
 
     @Override
     public void registerIcons(IconRegister par1IconRegister) {
+        if ("soul_lantern".equals(this.getTextureName())) {
+            // Soul lantern is rendered through the modern vanilla JSON model.
+            // Keep a legacy icon only as the RIC fallback; registering the
+            // old "futuremite:item/..." path here creates a block-atlas
+            // lookup for textures/blocks/item/soul_lantern.png.
+            this.blocklantern = par1IconRegister.registerIcon("soul_lantern");
+            this.itemlantern = this.blocklantern;
+            return;
+        }
         this.blocklantern = par1IconRegister.registerIcon("futuremite:" + this.getTextureName());
         this.itemlantern = par1IconRegister.registerIcon("futuremite:item/" + this.getTextureName());
     }

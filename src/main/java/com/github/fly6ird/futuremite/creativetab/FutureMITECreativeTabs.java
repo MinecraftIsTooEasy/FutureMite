@@ -6,19 +6,19 @@ import com.github.fly6ird.futuremite.items.Items;
 import huix.glacier.api.extension.creativetab.GlacierCreativeTabs;
 import net.minecraft.CreativeTabs;
 
-public class FutureMITECreativeTabs {
+public final class FutureMITECreativeTabs {
 
-    public static FutureMITECreativeItemTab tabItem = new FutureMITECreativeItemTab();
-    public static FutureMITECreativeBuildingTab tabBuildingBlocks = new FutureMITECreativeBuildingTab();
-    public static FutureMITECreativeNaturalTab tabNaturalBlocks = new FutureMITECreativeNaturalTab();
-    public static FutureMITECreativeFunctionalTab tabFunctionalBlocks = new FutureMITECreativeFunctionalTab();
-    public static FutureMITECreativeRedstoneTab tabRedstoneBlocks = new FutureMITECreativeRedstoneTab();
+    public static final CreativeTabs tabItem = new ItemTab();
+    public static final CreativeTabs tabBuildingBlocks = new BuildingBlocksTab();
+    public static final CreativeTabs tabNaturalBlocks = new NaturalBlocksTab();
+    public static final CreativeTabs tabFunctionalBlocks = new FunctionalBlocksTab();
+    public static final CreativeTabs tabRedstoneBlocks = new RedstoneBlocksTab();
 
     // Compatibility alias for existing registrations.
-    public static CreativeTabs tabBlock = tabBuildingBlocks;
+    public static final CreativeTabs tabBlock = tabBuildingBlocks;
 
-    public static class FutureMITECreativeItemTab extends GlacierCreativeTabs {
-        public FutureMITECreativeItemTab() {
+    private static final class ItemTab extends GlacierCreativeTabs {
+        private ItemTab() {
             super("FutureMITE_Item");
         }
 
@@ -28,8 +28,8 @@ public class FutureMITECreativeTabs {
         }
     }
 
-    public static class FutureMITECreativeBuildingTab extends GlacierCreativeTabs {
-        public FutureMITECreativeBuildingTab() {
+    private static final class BuildingBlocksTab extends GlacierCreativeTabs {
+        private BuildingBlocksTab() {
             super("FutureMITE_Building_Blocks");
         }
 
@@ -39,8 +39,8 @@ public class FutureMITECreativeTabs {
         }
     }
 
-    public static class FutureMITECreativeNaturalTab extends GlacierCreativeTabs {
-        public FutureMITECreativeNaturalTab() {
+    private static final class NaturalBlocksTab extends GlacierCreativeTabs {
+        private NaturalBlocksTab() {
             super("FutureMITE_Natural_Blocks");
         }
 
@@ -50,8 +50,8 @@ public class FutureMITECreativeTabs {
         }
     }
 
-    public static class FutureMITECreativeFunctionalTab extends GlacierCreativeTabs {
-        public FutureMITECreativeFunctionalTab() {
+    private static final class FunctionalBlocksTab extends GlacierCreativeTabs {
+        private FunctionalBlocksTab() {
             super("FutureMITE_Functional_Blocks");
         }
 
@@ -61,8 +61,8 @@ public class FutureMITECreativeTabs {
         }
     }
 
-    public static class FutureMITECreativeRedstoneTab extends GlacierCreativeTabs {
-        public FutureMITECreativeRedstoneTab() {
+    private static final class RedstoneBlocksTab extends GlacierCreativeTabs {
+        private RedstoneBlocksTab() {
             super("FutureMITE_Redstone_Blocks");
         }
 

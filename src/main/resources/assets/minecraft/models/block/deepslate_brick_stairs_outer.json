@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "futuremite:block/deepslate_bricks",
+    "side": "futuremite:block/deepslate_bricks",
+    "top": "futuremite:block/deepslate_bricks"
+  }
+}

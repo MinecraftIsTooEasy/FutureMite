@@ -1,0 +1,6 @@
+{
+  "parent": "futuremite:item/template_bed",
+  "textures": {
+    "particle": "futuremite:block/gray_wool"
+  }
+}
