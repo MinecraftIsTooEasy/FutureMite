@@ -1,5 +1,5 @@
 {
-  "parent": "futuremite:block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "pivot": "futuremite:block/grindstone_pivot",
     "round": "futuremite:block/grindstone_round",

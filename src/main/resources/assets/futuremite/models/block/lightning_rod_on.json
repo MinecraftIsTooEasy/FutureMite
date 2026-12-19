@@ -1,5 +1,5 @@
 {
-    "parent": "futuremite:block/block",
+    "parent": "minecraft:block/block",
     "textures": {
         "texture": "futuremite:block/lightning_rod_on",
         "particle": "futuremite:block/lightning_rod_on"

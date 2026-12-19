@@ -21,6 +21,7 @@ import java.util.Map;
 
 /** Registers client-only model overrides consumed by RustedIronCore. */
 public final class FutureMITEClient implements ClientModInitializer {
+
     @Override
     public void onInitializeClient() {
         AncientCityClient.register();
@@ -28,11 +29,10 @@ public final class FutureMITEClient implements ClientModInitializer {
         Handlers.JsonModel.register(new IJsonModelListener() {
             @Override
             public void onJsonModelRegister(JsonModelRegistry registry) {
-                registry.registerBlockModel(Blocks.grindStone, "futuremite:block/grindstone");
-                registry.registerBlockModel(Blocks.endRod, "futuremite:block/end_rod");
-                registry.registerBlockModel(Blocks.lightningRod, "futuremite:block/lightning_rod");
-                registry.registerBlockModel(Blocks.composter, "futuremite:block/composter");
-                registry.registerItemModel(Blocks.composter, "futuremite:item/composter");
+                registerBlockModelAndItem(registry, Blocks.grindStone, "grindstone");
+                registerBlockModelAndItem(registry, Blocks.endRod, "end_rod");
+                registerBlockModelAndItem(registry, Blocks.lightningRod, "lightning_rod");
+                registerBlockModelAndItem(registry, Blocks.composter, "composter");
                 registerSoulLantern(registry);
                 registry.registerItemModel(Items.amethystShard, "futuremite:item/amethyst_shard");
                 registry.registerItemModel(Items.leatherHorseArmor, "futuremite:item/leather_horse_armor");
@@ -133,17 +133,17 @@ public final class FutureMITEClient implements ClientModInitializer {
                 registerPane(registry, Blocks.blackStainedGlassPane, "black_stained_glass_pane");
                 registerPane(registry, Blocks.ironBars, "iron_bars");
 
-                registerLeafState(registry, Blocks.azaleaLeaves, "azalea_leaves");
-                registerLeafState(registry, Blocks.floweringAzaleaLeaves, "flowering_azalea_leaves");
-                registerLeafState(registry, Blocks.cherryLeaves, "cherry_leaves");
-                registerLeafState(registry, Blocks.acaciaLeaves, "acacia_leaves");
-                registerLeafState(registry, Blocks.darkOakLeaves, "dark_oak_leaves");
-                registerLeafState(registry, Blocks.mangroveLeaves, "mangrove_leaves");
+                registerBlockStateAndItem(registry, Blocks.azaleaLeaves, "azalea_leaves");
+                registerBlockStateAndItem(registry, Blocks.floweringAzaleaLeaves, "flowering_azalea_leaves");
+                registerBlockStateAndItem(registry, Blocks.cherryLeaves, "cherry_leaves");
+                registerBlockStateAndItem(registry, Blocks.acaciaLeaves, "acacia_leaves");
+                registerBlockStateAndItem(registry, Blocks.darkOakLeaves, "dark_oak_leaves");
+                registerBlockStateAndItem(registry, Blocks.mangroveLeaves, "mangrove_leaves");
 
-                registry.registerBlockModel(Blocks.acacia.Leaves, "futuremite:block/acacia_tree_leaves");
-                registry.registerBlockModel(Blocks.darkOak.Leaves, "futuremite:block/dark_oak_tree_leaves");
-                registry.registerBlockModel(Blocks.cherry.Leaves, "futuremite:block/cherry_tree_leaves");
-                registry.registerBlockModel(Blocks.mangrove.Leaves, "futuremite:block/mangrove_tree_leaves");
+                registerBlockModelAndItem(registry, Blocks.acacia.Leaves, "acacia_tree_leaves");
+                registerBlockModelAndItem(registry, Blocks.darkOak.Leaves, "dark_oak_tree_leaves");
+                registerBlockModelAndItem(registry, Blocks.cherry.Leaves, "cherry_tree_leaves");
+                registerBlockModelAndItem(registry, Blocks.mangrove.Leaves, "mangrove_tree_leaves");
                 // Bamboo leaves are state properties of the stalk, exactly as in the modern blockstate.
                 registerBamboo(registry);
             }
@@ -211,8 +211,18 @@ public final class FutureMITEClient implements ClientModInitializer {
         };
     }
 
+    private static void registerBlockModelAndItem(JsonModelRegistry registry, Block block, String name) {
+        registry.registerBlockModel(block, "futuremite:block/" + name);
+        registry.registerItemModel(block, "futuremite:item/" + name);
+    }
+
+    private static void registerBlockStateAndItem(JsonModelRegistry registry, Block block, String name) {
+        registry.registerBlockState(block, "futuremite:" + name);
+        registry.registerItemModel(block, "futuremite:item/" + name);
+    }
+
     private static void registerScaffolding(JsonModelRegistry registry) {
-        registry.registerBlockState(Blocks.scaffolding, "futuremite:scaffolding");
+        registerBlockStateAndItem(registry, Blocks.scaffolding, "scaffolding");
         registry.registerBlockStateProperties(Blocks.scaffolding, (block, blockAccess, x, y, z, metadata, properties) -> {
             boolean bottom = blockAccess != null && blockAccess.getBlockId(x, y - 1, z) != block.blockID;
             properties.put("bottom", Boolean.toString(bottom));
@@ -220,7 +230,7 @@ public final class FutureMITEClient implements ClientModInitializer {
     }
 
     private static void registerPane(JsonModelRegistry registry, Block pane, String blockState) {
-        registry.registerBlockState(pane, "futuremite:" + blockState);
+        registerBlockStateAndItem(registry, pane, blockState);
         registry.registerBlockStateProperties(pane, FutureMITEClient::resolvePaneProperties);
     }
 
@@ -235,10 +245,6 @@ public final class FutureMITEClient implements ClientModInitializer {
         properties.put("south", Boolean.toString(south));
         properties.put("west", Boolean.toString(west));
         properties.put("east", Boolean.toString(east));
-    }
-
-    private static void registerLeafState(JsonModelRegistry registry, Block leaves, String blockState) {
-        registry.registerBlockState(leaves, "futuremite:" + blockState);
     }
 
     private static void registerBamboo(JsonModelRegistry registry) {

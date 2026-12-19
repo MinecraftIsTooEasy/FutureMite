@@ -1,4 +1,4 @@
-{   "parent": "futuremite:block/block",
+{   "parent": "minecraft:block/block",
     "textures": {
         "particle": "#all"
     },

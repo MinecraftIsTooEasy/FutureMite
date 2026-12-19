@@ -1,5 +1,5 @@
 {
-    "parent": "futuremite:block/block",
+    "parent": "minecraft:block/block",
     "textures": {
         "particle": "futuremite:block/scaffolding_top",
         "top": "futuremite:block/scaffolding_top",
