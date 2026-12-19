@@ -1,6 +1,5 @@
 package com.github.fly6ird.futuremite.mixins.entity;
 
-
 import com.github.fly6ird.futuremite.entities.EntityEndermite;
 import net.minecraft.EntityEnderPearl;
 import net.minecraft.RaycastCollision;
@@ -11,18 +10,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(EntityEnderPearl.class)
 public class EntityEnderPearlMixin {
-    EntityEnderPearl This = (EntityEnderPearl) (Object) this;
 
     @Inject(method = {"onImpact"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/EntityEnderPearl;getThrower()Lnet/minecraft/EntityLivingBase;", ordinal = 6))
-    protected void onImpact(RaycastCollision rc, CallbackInfo ci) {
-        if (This.getThrower().getRNG().nextFloat() < 0.05F && This.getThrower().worldObj.getGameRules().getGameRuleBooleanValue("doMobSpawning")) {
-            EntityEndermite entityendermite = new EntityEndermite(This.getThrower().worldObj);
+    private void spawnEndermite(RaycastCollision rc, CallbackInfo ci) {
+        EntityEnderPearl pearl = (EntityEnderPearl) (Object) this;
+        if (pearl.getThrower().getRNG().nextFloat() < 0.05F && pearl.getThrower().worldObj.getGameRules().getGameRuleBooleanValue("doMobSpawning")) {
+            EntityEndermite entityendermite = new EntityEndermite(pearl.getThrower().worldObj);
             entityendermite.setSpawnedByPlayer(true);
-            entityendermite.setLocationAndAngles(This.posX, This.posY, This.posZ, This.rotationYaw, This.rotationPitch);
-            This.worldObj.spawnEntityInWorld(entityendermite);
+            entityendermite.setLocationAndAngles(pearl.posX, pearl.posY, pearl.posZ, pearl.rotationYaw, pearl.rotationPitch);
+            pearl.worldObj.spawnEntityInWorld(entityendermite);
         }
 
     }
-
 
 }

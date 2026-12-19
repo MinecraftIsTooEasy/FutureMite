@@ -4,6 +4,7 @@ import com.github.fly6ird.futuremite.creativetab.FutureMITECreativeTabs;
 import com.github.fly6ird.futuremite.items.Items;
 import com.github.fly6ird.futuremite.misc.DamageSourceExtend;
 
+import moddedmite.rustedironcore.api.event.Handlers;
 import net.minecraft.*;
 
 import java.util.Random;
@@ -116,7 +117,7 @@ public class BlockSweetBerry extends BlockGrowingPlant {
     //能被种在什么上？
     @Override
     public boolean isLegalOn(int metadata, Block block_below, int block_below_metadata) {
-        return block_below == dirt || block_below == grass;
+        return Handlers.Plant.canSustainPlant(this, metadata, block_below, block_below_metadata, block_below == dirt || block_below == grass);
     }
 
     public float getGrowthRate(World world, int x, int y, int z) {
@@ -166,7 +167,7 @@ public class BlockSweetBerry extends BlockGrowingPlant {
                 entityitem.delayBeforeCanPickup = 10;
                 world.spawnEntityInWorld(entityitem);
             }
-            world.playSound(x, y, z, "item.sweet_berries.pick_from_bush", 1.0F, 0.8F + world.rand.nextFloat() * 0.4F, false);
+            world.playSound(x, y, z, "futuremite:item.sweet_berries.pick_from_bush", 1.0F, 0.8F + world.rand.nextFloat() * 0.4F, false);
             if (!world.isWorldClient()) {
                 if (world.rand.nextFloat() < 0.15f)
                     world.setBlockMetadataWithNotify(x, y, z, BlockSweetBerry.setBerryStage(metadata, 7), 2);

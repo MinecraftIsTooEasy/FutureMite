@@ -1,6 +1,7 @@
 package com.github.fly6ird.futuremite.world.gen;
 
 import com.github.fly6ird.futuremite.blocks.Blocks;
+import moddedmite.rustedironcore.api.event.Handlers;
 import net.minecraft.Block;
 import net.minecraft.MathHelper;
 import net.minecraft.World;
@@ -321,7 +322,8 @@ public class WorldGenBigCherryTree extends WorldGenerator {
         int[] var1 = new int[]{this.basePos[0], this.basePos[1], this.basePos[2]};
         int[] var2 = new int[]{this.basePos[0], this.basePos[1] + this.heightLimit - 1, this.basePos[2]};
         int var3 = this.worldObj.getBlockId(this.basePos[0], this.basePos[1] - 1, this.basePos[2]);
-        if (var3 != 2 && var3 != 3) {
+        if (!Handlers.Plant.supportsTrees(Block.getBlock(var3),
+                this.worldObj.getBlockMetadata(this.basePos[0], this.basePos[1] - 1, this.basePos[2]))) {
             return false;
         } else {
             int var4 = this.checkBlockLine(var1, var2);

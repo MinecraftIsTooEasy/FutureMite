@@ -1,6 +1,13 @@
 package com.github.fly6ird.futuremite.mixins.block;
 
-import net.minecraft.*;
+import net.minecraft.Block;
+import net.minecraft.BlockConstants;
+import net.minecraft.BlockSponge;
+import net.minecraft.Entity;
+import net.minecraft.Icon;
+import net.minecraft.IconRegister;
+import net.minecraft.Material;
+import net.minecraft.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
@@ -8,28 +15,24 @@ import java.util.Random;
 
 @Mixin(BlockSponge.class)
 public class BlockSpongeMixin extends Block {
+
     protected BlockSpongeMixin(int par1, Material par2Material, BlockConstants constants) {
         super(par1, par2Material, constants);
     }
 
     @Unique
-    protected Icon wetBlockIcon;
+    private Icon futuremite$wetBlockIcon;
 
     @Override
     public boolean onBlockPlacedMITE(World world, int x, int y, int z, int metadata, Entity placer, boolean test_only) {
-        WaterUptake(world, x, y, z);
+        futuremite$absorbWater(world, x, y, z);
         return super.onBlockPlacedMITE(world, x, y, z, metadata, placer, test_only);
     }
 
     @Override
     public boolean updateTick(World world, int x, int y, int z, Random random) {
-        WaterUptake(world, x, y, z);
+        futuremite$absorbWater(world, x, y, z);
         return super.updateTick(world, x, y, z, random);
-    }
-
-    @Override
-    public String getUnlocalizedName() {
-        return super.getUnlocalizedName();
     }
 
     @Override
@@ -43,7 +46,7 @@ public class BlockSpongeMixin extends Block {
     }
 
     @Unique
-    private static void WaterUptake(World world, int x, int y, int z) {
+    private static void futuremite$absorbWater(World world, int x, int y, int z) {
         if (world.isWorldServer() && world.getBlockMetadata(x, y, z) == 0) {
             for (int i = -4; i < 4; i++) {
                 for (int j = -4; j < 4; j++) {
@@ -60,19 +63,19 @@ public class BlockSpongeMixin extends Block {
 
     @Override
     public void registerIcons(IconRegister par1IconRegister) {
-        this.wetBlockIcon = par1IconRegister.registerIcon("futuremite:" + this.getTextureName() + "_wet");
+        this.futuremite$wetBlockIcon = par1IconRegister.registerIcon("futuremite:" + this.getTextureName() + "_wet");
         super.registerIcons(par1IconRegister);
     }
 
     @Override
     public Icon getIcon(int par1, int par2) {
-        if (par2 == 1) return this.wetBlockIcon;
+        if (par2 == 1) return this.futuremite$wetBlockIcon;
         return super.getIcon(par1, par2);
     }
 
     @Override
     public boolean onNeighborBlockChange(World world, int x, int y, int z, int neighbor_block_id) {
-        WaterUptake(world, x, y, z);
+        futuremite$absorbWater(world, x, y, z);
         return super.onNeighborBlockChange(world, x, y, z, neighbor_block_id);
     }
 }

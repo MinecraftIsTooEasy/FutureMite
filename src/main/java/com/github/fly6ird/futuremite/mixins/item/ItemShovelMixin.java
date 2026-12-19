@@ -1,21 +1,30 @@
 package com.github.fly6ird.futuremite.mixins.item;
 
 import com.github.fly6ird.futuremite.blocks.Blocks;
-import net.minecraft.*;
+import net.minecraft.Block;
+import net.minecraft.DamageSource;
+import net.minecraft.EnchantmentHelper;
+import net.minecraft.EntityPlayer;
+import net.minecraft.EnumFace;
+import net.minecraft.ItemShovel;
+import net.minecraft.ItemStack;
+import net.minecraft.ItemTool;
+import net.minecraft.Material;
+import net.minecraft.Minecraft;
+import net.minecraft.RaycastCollision;
+import net.minecraft.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-
-@Mixin({ItemShovel.class})
+@Mixin(ItemShovel.class)
 public abstract class ItemShovelMixin extends ItemTool {
 
     protected ItemShovelMixin(int par1, Material material) {
         super(par1, material);
     }
 
-
     @Unique
-    private static boolean tryTillSoil(World world, int x, int y, int z, EnumFace face, EntityPlayer player, ItemStack item_stack) {
+    private static boolean futuremite$tryCreateDirtPath(World world, int x, int y, int z, EnumFace face, EntityPlayer player, ItemStack item_stack) {
         if (!player.canPlayerEdit(x, y, z, item_stack)) {
             return false;
         }
@@ -53,7 +62,7 @@ public abstract class ItemShovelMixin extends ItemTool {
             }
         }
         if (rc.face_hit.isTop() || rc.face_hit.isSide()) {
-            boolean flag1 = tryTillSoil(rc.world, rc.block_hit_x, rc.block_hit_y, rc.block_hit_z, rc.face_hit, player, player.getHeldItemStack());
+            boolean flag1 = futuremite$tryCreateDirtPath(rc.world, rc.block_hit_x, rc.block_hit_y, rc.block_hit_z, rc.face_hit, player, player.getHeldItemStack());
             if (!flag1) {
                 if (this.canBlock()) {
                     player.setHeldItemInUse();

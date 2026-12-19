@@ -1,26 +1,39 @@
 package com.github.fly6ird.futuremite.mixins.item;
 
-
 import com.github.fly6ird.futuremite.blocks.Blocks;
 import com.github.fly6ird.futuremite.items.Items;
-import net.minecraft.*;
+import net.minecraft.Block;
+import net.minecraft.DamageSource;
+import net.minecraft.EnchantmentHelper;
+import net.minecraft.EntityItem;
+import net.minecraft.EntityPlayer;
+import net.minecraft.EnumFace;
+import net.minecraft.Item;
+import net.minecraft.ItemAxe;
+import net.minecraft.ItemStack;
+import net.minecraft.ItemTool;
+import net.minecraft.Material;
+import net.minecraft.Minecraft;
+import net.minecraft.RaycastCollision;
+import net.minecraft.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
 import java.util.Random;
 
-
 @Mixin(ItemAxe.class)
 public abstract class ItemAxeMixin extends ItemTool {
+
     protected ItemAxeMixin(int par1, Material material) {
         super(par1, material);
     }
 
-    @Shadow public abstract float getBaseDamageVsEntity();
+    @Shadow
+    public abstract float getBaseDamageVsEntity();
 
     @Unique
-    private static boolean tryBecomeWood(World world, int x, int y, int z, EnumFace face, EntityPlayer player, ItemStack item_stack)
+    private static boolean futuremite$tryStripLog(World world, int x, int y, int z, EnumFace face, EntityPlayer player, ItemStack item_stack)
     {
         if (!player.canPlayerEdit(x, y, z, item_stack))
         {
@@ -50,7 +63,7 @@ public abstract class ItemAxeMixin extends ItemTool {
                     world.playSoundAtBlock(x, y, z, Block.wood.stepSound.getStepSound(), (Block.wood.stepSound.getVolume() + 1.0f) / 2.0f, Block.wood.stepSound.getPitch() * 0.8f);
                     player.tryDamageHeldItem(DamageSource.generic, 10);
                     player.addHungerServerSide(world.getBlockHardness(x, y, z) / 2.0f * EnchantmentHelper.getEnduranceModifier(player));
-                    dropWoodChips(world, x, y, z);
+                    futuremite$dropWoodChips(world, x, y, z);
                 }
                 return true;
             }
@@ -82,7 +95,7 @@ public abstract class ItemAxeMixin extends ItemTool {
             world.playSoundAtBlock(x, y, z, Block.wood.stepSound.getStepSound(), (Block.wood.stepSound.getVolume() + 1.0f) / 2.0f, Block.wood.stepSound.getPitch() * 0.8f);
             player.tryDamageHeldItem(DamageSource.generic, 10);
             player.addHungerServerSide(world.getBlockHardness(x, y, z) / 2.0f * EnchantmentHelper.getEnduranceModifier(player));
-            dropWoodChips(world, x, y, z);
+            futuremite$dropWoodChips(world, x, y, z);
 
         }
 
@@ -90,7 +103,7 @@ public abstract class ItemAxeMixin extends ItemTool {
     }
 
     @Unique
-    private static void dropWoodChips(World world, int x, int y, int z)
+    private static void futuremite$dropWoodChips(World world, int x, int y, int z)
     {
         Random rand = new Random();
 
@@ -124,7 +137,7 @@ public abstract class ItemAxeMixin extends ItemTool {
 
             // 创建木屑实体
             EntityItem woodChip = new EntityItem(world, x + offsetX, y + offsetY, z + offsetZ,
-                    new ItemStack(Items.woodChips, 1)); // 这里的`Items.apple`替换成你想要掉落的木屑物品
+                    new ItemStack(Items.woodChips, 1));
 
             // 设置木屑的掉落速度
             float velocityFactor = 0.05F;
@@ -136,7 +149,6 @@ public abstract class ItemAxeMixin extends ItemTool {
             world.spawnEntityInWorld(woodChip);
         }
     }
-
 
     @Override
     public boolean onItemRightClick(EntityPlayer player, float partial_tick, boolean ctrl_is_down)
@@ -173,7 +185,7 @@ public abstract class ItemAxeMixin extends ItemTool {
             return false;
         }
 
-        boolean flag = tryBecomeWood(raycastCollision.world, raycastCollision.block_hit_x, raycastCollision.block_hit_y, raycastCollision.block_hit_z, raycastCollision.face_hit, player, player.getHeldItemStack());
+        boolean flag = futuremite$tryStripLog(raycastCollision.world, raycastCollision.block_hit_x, raycastCollision.block_hit_y, raycastCollision.block_hit_z, raycastCollision.face_hit, player, player.getHeldItemStack());
         if (!flag)
         {
             if (this.canBlock())

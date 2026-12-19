@@ -10,10 +10,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(CommandHandler.class)
 public class CommandHandlerMixin {
-    @Redirect(method = "executeCommand",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/WorldServer;getDayOfWorld()I",
-                    ordinal = 0))
-    private int redirectGetDayOfWorld(WorldServer instance) {
+
+    @Redirect(method = "executeCommand", at = @At(value = "INVOKE", target = "Lnet/minecraft/WorldServer;getDayOfWorld()I", ordinal = 0))
+    private int getVillageGenerationDay(WorldServer instance) {
         if (instance.getDayOfWorld() > 32) {
             return 1000;
         }
@@ -21,14 +20,8 @@ public class CommandHandlerMixin {
     }
 
     @ModifyConstant(method = "executeCommand", constant = @Constant(stringValue = "Villages can generate at day 60"))
-    private String modifyString(String original) {
+    private String updateVillageGenerationMessage(String original) {
         return "Villages can generate at day 33";
     }
-   /* @Redirect(method = "executeCommand",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/WorldInfo;getVillageConditions()B",
-                    ordinal = 0))
-    private byte redirectGetDayOfWorld(WorldInfo instance) {
-        return WorldInfo.getVillagePrerequisites();  // 生成村庄不再需要工具
-    }*/
 
 }

@@ -3,11 +3,18 @@ package com.github.fly6ird.futuremite.mixins.render;
 import com.github.fly6ird.futuremite.api.EnumItemRenderType;
 import com.github.fly6ird.futuremite.api.IRenderBlock;
 import com.github.fly6ird.futuremite.blocks.BlockCampfire;
-import com.github.fly6ird.futuremite.blocks.Blocks;
 import com.github.fly6ird.futuremite.client.render.BedWorldRenderer;
-import com.github.fly6ird.futuremite.render.*;
+import com.github.fly6ird.futuremite.render.RenderCampfire;
+import com.github.fly6ird.futuremite.render.RenderChain;
+import com.github.fly6ird.futuremite.render.RenderLantern;
+import com.github.fly6ird.futuremite.render.RenderNormalCampfire;
+import com.github.fly6ird.futuremite.render.RenderTypes;
 
-import net.minecraft.*;
+import net.minecraft.Block;
+import net.minecraft.BlockBed;
+import net.minecraft.IBlockAccess;
+import net.minecraft.Icon;
+import net.minecraft.RenderBlocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -15,8 +22,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin({RenderBlocks.class})
+@Mixin(RenderBlocks.class)
 public abstract class RenderBlocksMixin implements IRenderBlock {
+
     @Shadow
     private Icon overrideBlockTexture;
 
@@ -24,16 +32,13 @@ public abstract class RenderBlocksMixin implements IRenderBlock {
     public IBlockAccess blockAccess;
 
     @Shadow
-    public Icon getBlockIconFromSideAndMetadata(Block par1Block, int side, int metadata) {
-        Icon par1Icon = par1Block.getIcon(side, metadata);
-        return par1Icon != null ? par1Icon : ((TextureMap) Minecraft.theMinecraft.getTextureManager().getTexture(TextureMap.locationBlocksTexture)).getAtlasSprite("missingno");
-    }
+    public abstract Icon getBlockIconFromSideAndMetadata(Block block, int side, int metadata);
 
     @Unique
-    private EnumItemRenderType renderItemType;  //0为物品栏  1为手持  2为凋落物
+    private EnumItemRenderType futuremite$itemRenderType;  //0为物品栏  1为手持  2为凋落物
 
     @Inject(method = "renderBlockByRenderType", at = @At("HEAD"), cancellable = true)
-    private void renderModernBed(Block par1Block, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
+    private void renderFutureBlocks(Block par1Block, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
         if (this.overrideBlockTexture == null
                 && par1Block instanceof BlockBed
                 && BedWorldRenderer.render(par1Block, this.blockAccess, x, y, z)) {
@@ -69,11 +74,11 @@ public abstract class RenderBlocksMixin implements IRenderBlock {
 
     @Override
     public void FutureMITE$setFlag(EnumItemRenderType type) {
-        renderItemType = type;
+        futuremite$itemRenderType = type;
     }
 
     @Override
     public EnumItemRenderType FutureMITE$getFlag() {
-        return renderItemType;
+        return futuremite$itemRenderType;
     }
 }

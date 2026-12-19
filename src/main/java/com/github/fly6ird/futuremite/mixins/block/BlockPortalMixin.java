@@ -1,6 +1,5 @@
 package com.github.fly6ird.futuremite.mixins.block;
 
-
 import net.minecraft.Block;
 import net.minecraft.BlockPortal;
 import net.minecraft.World;
@@ -99,6 +98,7 @@ public abstract class BlockPortalMixin {
             }
         }
     }
-    @Shadow public abstract int getPortalTypeBasedOnLocation(World world, int x, int y, int z, boolean test_for_runegate);
+    @Shadow
+    public abstract int getPortalTypeBasedOnLocation(World world, int x, int y, int z, boolean test_for_runegate);
 
 }

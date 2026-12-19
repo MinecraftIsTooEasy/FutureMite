@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.github.fly6ird.futuremite.ancientcity.AncientCityItems;
 import com.github.fly6ird.futuremite.blocks.Blocks;
+import com.github.fly6ird.futuremite.items.Items;
 import net.minecraft.Block;
 import net.minecraft.Item;
 import net.minecraft.ItemStack;
@@ -163,7 +164,7 @@ public final class AncientCityLoot {
             case "candle" -> block(Blocks.candle);
             case "amethyst_shard" -> item(Item.shardDiamond);
             case "experience_bottle" -> item(Item.expBottle);
-            case "glow_berries" -> item(Item.appleRed);
+            case "glow_berries" -> item(Items.glowBerries);
             case "iron_leggings" -> item(Item.legsIron);
             case "echo_shard" -> item(AncientCityItems.ECHO_SHARD);
             case "disc_fragment_5" -> item(AncientCityItems.DISC_FRAGMENT_5);

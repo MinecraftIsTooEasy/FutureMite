@@ -1,6 +1,19 @@
 package com.github.fly6ird.futuremite.mixins.block;
 
-import net.minecraft.*;
+import net.minecraft.Block;
+import net.minecraft.BlockConstants;
+import net.minecraft.BlockDirectional;
+import net.minecraft.BlockFence;
+import net.minecraft.BlockMounted;
+import net.minecraft.BlockPistonBase;
+import net.minecraft.BlockPistonExtension;
+import net.minecraft.BlockPistonMoving;
+import net.minecraft.BlockSlab;
+import net.minecraft.BlockStairs;
+import net.minecraft.BlockTorch;
+import net.minecraft.BlockWall;
+import net.minecraft.EnumFace;
+import net.minecraft.Material;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(BlockTorch.class)
@@ -10,6 +23,7 @@ public abstract class BlockTorchMixin extends BlockMounted {
         super(id, material, constants);
     }
 
+    @Override
     public boolean canMountToBlock(int metadata, Block neighbor_block, int neighbor_block_metadata, EnumFace face) {
         if (face.isTop()) {
             if (neighbor_block instanceof BlockFence || neighbor_block instanceof BlockWall) {

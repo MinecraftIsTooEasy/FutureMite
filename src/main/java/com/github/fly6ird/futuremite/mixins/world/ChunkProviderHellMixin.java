@@ -16,6 +16,7 @@ import java.util.Random;
 
 @Mixin(ChunkProviderHell.class)
 public class ChunkProviderHellMixin {
+
     @Shadow
     private Random hellRNG;
 

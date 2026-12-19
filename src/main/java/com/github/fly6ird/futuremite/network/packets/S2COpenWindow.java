@@ -4,6 +4,7 @@ import com.github.fly6ird.futuremite.api.IFutureMITEPlayer;
 import com.github.fly6ird.futuremite.gui.grindstone.GrindStoneSlots;
 import com.github.fly6ird.futuremite.network.FutureMITENetWork;
 import com.github.fly6ird.futuremite.tileentities.TileEntitySmithingTable;
+import com.github.fly6ird.futuremite.tileentities.TileEntityShulkerBox;
 import moddedmite.rustedironcore.network.Packet;
 import moddedmite.rustedironcore.network.PacketByteBuf;
 import net.minecraft.*;
@@ -82,6 +83,12 @@ public class S2COpenWindow implements Packet {
         }
 
         switch (this.enumInventoryType) {
+            case ShulkerBox -> {
+                if (tile_entity instanceof TileEntityShulkerBox box) {
+                    ((IFutureMITEPlayer) player).futureMITE$displayGUIShulkerBox(box);
+                    player.openContainer.windowId = windowId;
+                }
+            }
             case GrindStone -> {
                 ((IFutureMITEPlayer) player).futureMITE$displayGUIGrindstone(this.x, this.y, this.z, new GrindStoneSlots(new InventoryBasic(this.windowTitle, this.useProvidedWindowTitle, this.slotsCount)));
                 player.openContainer.windowId = this.windowId;
@@ -103,21 +110,4 @@ public class S2COpenWindow implements Packet {
         return FutureMITENetWork.OpenWindow;
     }
 
-    public enum EnumInventoryType {
-        GrindStone(0, true),
-        SmithingTable(1, true),
-        ;
-
-        public final int id;
-        public final boolean hasCoords;
-
-        EnumInventoryType(int id, boolean hasCoords) {
-            this.id = id;
-            this.hasCoords = hasCoords;
-        }
-
-        public static EnumInventoryType getFromID(int id) {
-            return EnumInventoryType.values()[id];
-        }
-    }
 }

@@ -2,6 +2,7 @@ package com.github.fly6ird.futuremite.blocks;
 
 import com.github.fly6ird.futuremite.items.Items;
 import com.github.fly6ird.futuremite.sound.BambooSounds;
+import moddedmite.rustedironcore.api.event.Handlers;
 import net.minecraft.Block;
 import net.minecraft.BlockBreakInfo;
 import net.minecraft.World;
@@ -59,7 +60,9 @@ public final class BlockBambooSapling extends BlockModSapling {
 
     @Override
     public boolean isLegalOn(int metadata, Block blockBelow, int blockBelowMetadata) {
-        return blockBelow == grass || blockBelow == dirt || blockBelow == sand || blockBelow == gravel;
+        return blockBelow == grass || blockBelow == dirt || blockBelow == sand || blockBelow == gravel
+                || !Handlers.Plant.isFarmland(blockBelow, blockBelowMetadata)
+                && Handlers.Plant.supportsPlainsPlants(blockBelow, blockBelowMetadata);
     }
 
     @Override

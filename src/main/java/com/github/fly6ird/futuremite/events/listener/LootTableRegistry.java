@@ -1,6 +1,7 @@
 package com.github.fly6ird.futuremite.events.listener;
 
 import com.github.fly6ird.futuremite.items.NetheriteItems;
+import com.github.fly6ird.futuremite.items.Items;
 import moddedmite.rustedironcore.api.event.listener.ILootTableRegisterListener;
 import net.minecraft.Block;
 import net.minecraft.Item;
@@ -10,6 +11,11 @@ import net.minecraft.WeightedRandomChestContent;
 import java.util.List;
 
 public class LootTableRegistry implements ILootTableRegisterListener {
+    @Override
+    public void onDungeonOverworldRegister(List<WeightedRandomChestContent> original) {
+        original.add(new WeightedRandomChestContent(Items.beetrootSeeds.itemID, 0, 1, 3, 3));
+    }
+
     @Override
     public void onBlackSmithRegister(List<WeightedRandomChestContent> original) {
         original.add(new WeightedRandomChestContent(Item.shardEmerald.itemID, 0, 1, 3, 2));

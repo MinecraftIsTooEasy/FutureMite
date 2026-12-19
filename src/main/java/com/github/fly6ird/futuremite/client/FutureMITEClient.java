@@ -4,7 +4,9 @@ import com.github.fly6ird.futuremite.ancientcity.client.AncientCityClient;
 import com.github.fly6ird.futuremite.blocks.Blocks;
 import com.github.fly6ird.futuremite.blocks.BlockBamboo;
 import com.github.fly6ird.futuremite.blocks.BlockMaterialPane;
+import com.github.fly6ird.futuremite.client.sound.BeeAmbientSoundController;
 import com.github.fly6ird.futuremite.client.render.BedItemRenderer;
+import com.github.fly6ird.futuremite.client.render.ShulkerBoxItemRenderer;
 import com.github.fly6ird.futuremite.client.render.BedWorldRenderer;
 import com.github.fly6ird.futuremite.items.Items;
 import moddedmite.rustedironcore.api.event.Handlers;
@@ -22,6 +24,7 @@ public final class FutureMITEClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         AncientCityClient.register();
+        Handlers.Tick.register(new BeeAmbientSoundController());
         Handlers.JsonModel.register(new IJsonModelListener() {
             @Override
             public void onJsonModelRegister(JsonModelRegistry registry) {
@@ -31,6 +34,50 @@ public final class FutureMITEClient implements ClientModInitializer {
                 registry.registerBlockModel(Blocks.composter, "futuremite:block/composter");
                 registry.registerItemModel(Blocks.composter, "futuremite:item/composter");
                 registerSoulLantern(registry);
+                registry.registerItemModel(Items.amethystShard, "futuremite:item/amethyst_shard");
+                registry.registerItemModel(Items.leatherHorseArmor, "futuremite:item/leather_horse_armor");
+                registry.registerItemModel(Items.oakHangingSign, "minecraft:item/oak_hanging_sign");
+                registry.registerItemModel(Items.birchSign, "minecraft:item/birch_sign");
+                registry.registerItemModel(Items.jungleSign, "minecraft:item/jungle_sign");
+                registry.registerItemModel(Items.spruceSign, "minecraft:item/spruce_sign");
+                registry.registerItemModel(Items.birchHangingSign, "minecraft:item/birch_hanging_sign");
+                registry.registerItemModel(Items.jungleHangingSign, "minecraft:item/jungle_hanging_sign");
+                registry.registerItemModel(Items.spruceHangingSign, "minecraft:item/spruce_hanging_sign");
+                registry.registerItemModel(Items.shulkerShell, "minecraft:item/shulker_shell");
+                registry.registerItemModel(Blocks.blackShulkerBox, "minecraft:item/black_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.blackShulkerBox, new ShulkerBoxItemRenderer("black"));
+                registry.registerItemModel(Blocks.blueShulkerBox, "minecraft:item/blue_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.blueShulkerBox, new ShulkerBoxItemRenderer("blue"));
+                registry.registerItemModel(Blocks.brownShulkerBox, "minecraft:item/brown_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.brownShulkerBox, new ShulkerBoxItemRenderer("brown"));
+                registry.registerItemModel(Blocks.cyanShulkerBox, "minecraft:item/cyan_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.cyanShulkerBox, new ShulkerBoxItemRenderer("cyan"));
+                registry.registerItemModel(Blocks.grayShulkerBox, "minecraft:item/gray_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.grayShulkerBox, new ShulkerBoxItemRenderer("gray"));
+                registry.registerItemModel(Blocks.greenShulkerBox, "minecraft:item/green_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.greenShulkerBox, new ShulkerBoxItemRenderer("green"));
+                registry.registerItemModel(Blocks.lightBlueShulkerBox, "minecraft:item/light_blue_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.lightBlueShulkerBox, new ShulkerBoxItemRenderer("light_blue"));
+                registry.registerItemModel(Blocks.lightGrayShulkerBox, "minecraft:item/light_gray_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.lightGrayShulkerBox, new ShulkerBoxItemRenderer("light_gray"));
+                registry.registerItemModel(Blocks.limeShulkerBox, "minecraft:item/lime_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.limeShulkerBox, new ShulkerBoxItemRenderer("lime"));
+                registry.registerItemModel(Blocks.magentaShulkerBox, "minecraft:item/magenta_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.magentaShulkerBox, new ShulkerBoxItemRenderer("magenta"));
+                registry.registerItemModel(Blocks.orangeShulkerBox, "minecraft:item/orange_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.orangeShulkerBox, new ShulkerBoxItemRenderer("orange"));
+                registry.registerItemModel(Blocks.pinkShulkerBox, "minecraft:item/pink_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.pinkShulkerBox, new ShulkerBoxItemRenderer("pink"));
+                registry.registerItemModel(Blocks.purpleShulkerBox, "minecraft:item/purple_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.purpleShulkerBox, new ShulkerBoxItemRenderer("purple"));
+                registry.registerItemModel(Blocks.redShulkerBox, "minecraft:item/red_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.redShulkerBox, new ShulkerBoxItemRenderer("red"));
+                registry.registerItemModel(Blocks.shulkerBox, "minecraft:item/shulker_box");
+                registry.registerBuiltInRenderer(Blocks.shulkerBox, new ShulkerBoxItemRenderer(""));
+                registry.registerItemModel(Blocks.whiteShulkerBox, "minecraft:item/white_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.whiteShulkerBox, new ShulkerBoxItemRenderer("white"));
+                registry.registerItemModel(Blocks.yellowShulkerBox, "minecraft:item/yellow_shulker_box");
+                registry.registerBuiltInRenderer(Blocks.yellowShulkerBox, new ShulkerBoxItemRenderer("yellow"));
 
                 registerCommandBlock(registry, Blocks.commandBlock, "command_block");
                 registerCommandBlock(registry, Blocks.chainCommandBlock, "chain_command_block");

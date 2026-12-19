@@ -4,6 +4,7 @@ import com.github.fly6ird.futuremite.ancientcity.AncientCityEvents;
 import com.github.fly6ird.futuremite.ancientcity.compat.ohmycommands.OhMyCommandsStructureAdapter;
 import com.github.fly6ird.futuremite.ancientcity.world.AncientCityStructure;
 import com.github.fly6ird.futuremite.blocks.SculkCatalystBlock;
+import com.github.fly6ird.futuremite.blocks.PlantCapabilities;
 import com.github.fly6ird.futuremite.events.FutureMITEEventRIC;
 import com.github.fly6ird.futuremite.network.FutureMITENetWork;
 import com.github.fly6ird.futuremite.tileentities.TileEntitySculkCatalyst;
@@ -30,6 +31,7 @@ public class FutureMITEStart implements ModInitializer {
     @Override
     public void onInitialize() {   //相当于main函数，万物起源
         FutureMITEEventRIC.register();
+        Handlers.PropertiesRegistry.register(PlantCapabilities::register);
         FutureMITENetWork.init();
         ModResourceManager.addResourcePackDomain(MOD_ID);
         ModResourceManager.addResourcePackDomain("minecraft");

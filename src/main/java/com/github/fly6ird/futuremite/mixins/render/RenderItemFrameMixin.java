@@ -1,6 +1,24 @@
 package com.github.fly6ird.futuremite.mixins.render;
 
-import net.minecraft.*;
+import net.minecraft.Direction;
+import net.minecraft.EntityItem;
+import net.minecraft.EntityItemFrame;
+import net.minecraft.EntityPlayer;
+import net.minecraft.Item;
+import net.minecraft.ItemStack;
+import net.minecraft.MapData;
+import net.minecraft.MathHelper;
+import net.minecraft.Minecraft;
+import net.minecraft.Render;
+import net.minecraft.RenderItem;
+import net.minecraft.RenderItemFrame;
+import net.minecraft.RenderManager;
+import net.minecraft.ResourceLocation;
+import net.minecraft.Tessellator;
+import net.minecraft.TextureAtlasSprite;
+import net.minecraft.TextureCompass;
+import net.minecraft.TextureManager;
+import net.minecraft.TextureMap;
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -9,6 +27,7 @@ import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(RenderItemFrame.class)
 public abstract class RenderItemFrameMixin extends Render {
+
     @Shadow
     @Final
     private static ResourceLocation mapBackgroundTextures;
@@ -90,20 +109,4 @@ public abstract class RenderItemFrameMixin extends Render {
         }
 
     }
-//    @ModifyArg(method = "func_82402_b",at= @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glScalef(FFF)V"),index = 0)
-//    private float RenderMapSizeX(float x){
-//        return 2.0f*x;
-//    }
-//    @ModifyArg(method = "func_82402_b",at= @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glScalef(FFF)V"),index = 1)
-//    private float RenderMapSizeY(float y){
-//        return 2.0f*y;
-//    }
-//    @ModifyArg(method = "func_82402_b",at= @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glScalef(FFF)V"),index = 2)
-//    private float RenderMapSizeZ(float z){
-//        return 2.0f*z;
-//    }
-//    @ModifyArg(method = "func_82402_b",at= @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glTranslatef(FFF)V"),index = 1)
-//    private float RenderMapStartX(float x){
-//        return 0;
-//    }
 }

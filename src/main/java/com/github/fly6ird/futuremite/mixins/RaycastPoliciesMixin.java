@@ -1,11 +1,24 @@
 package com.github.fly6ird.futuremite.mixins;
 
 import com.github.fly6ird.futuremite.blocks.BlockBigGrass;
-import net.minecraft.*;
+import net.minecraft.Block;
+import net.minecraft.BlockCrops;
+import net.minecraft.BlockFence;
+import net.minecraft.BlockFenceGate;
+import net.minecraft.BlockLeaves;
+import net.minecraft.BlockPane;
+import net.minecraft.BlockReed;
+import net.minecraft.BlockVine;
+import net.minecraft.BlockWeb;
+import net.minecraft.Entity;
+import net.minecraft.EnumFace;
+import net.minecraft.Material;
+import net.minecraft.Raycast;
+import net.minecraft.RaycastPolicies;
+import net.minecraft.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(RaycastPolicies.class)
 public class RaycastPoliciesMixin {
@@ -35,10 +48,6 @@ public class RaycastPoliciesMixin {
     @Shadow
     private int uncovered_cauldron_policy = -1;
 
-
-    @Unique
-    RaycastPolicies This = (RaycastPolicies) (Object) this;
-
     /**
      * @author Fly6ird
      * @reason 修复高草丛第三人称挡视角问题
@@ -46,7 +55,7 @@ public class RaycastPoliciesMixin {
     @Overwrite
     public boolean ignoreBlock(Block block, World world, int x, int y, int z, Raycast raycast) {
         if (this.glass_and_ice_policy != -1 && (block.blockMaterial == Material.glass || block.blockMaterial == Material.ice) && !raycast.isFullyImpeded(this.glass_and_ice_policy)) {
-            return This != RaycastPolicies.for_third_person_view || block.blockMaterial != Material.ice;
+            return (Object) this != RaycastPolicies.for_third_person_view || block.blockMaterial != Material.ice;
         } else {
             if (block.isPortal()) {
                 if (this.open_gates_policy != -1 && block instanceof BlockFenceGate && BlockFenceGate.isFenceGateOpen(world.getBlockMetadata(x, y, z)) && !raycast.isFullyImpeded(this.open_gates_policy)) {

@@ -7,6 +7,7 @@ public class FutureMITEEventRIC extends Handlers {
 
     public static void register() {
         Crafting.register(new BedCraftingRegistry());
+        Crafting.register(new ShulkerBoxCraftingRegistry());
         EntityTracker.register(new EntityTrackerRegistry());
         ArmorModel.register(new ArmorModelListener());
         LootTable.register(new LootTableRegistry());

@@ -40,3 +40,4 @@ accessible method net/minecraft/MapGenStructureIO func_143031_a (Ljava/lang/Clas
 accessible method net/minecraft/MapGenStructureIO func_143034_b (Ljava/lang/Class;Ljava/lang/String;)V
 
 accessible field net/minecraft/BiomeDecorator treesPerChunk I
+accessible field net/minecraft/EntityLiving lookHelper Lnet/minecraft/EntityLookHelper;

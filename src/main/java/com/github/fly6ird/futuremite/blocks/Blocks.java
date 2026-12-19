@@ -25,18 +25,30 @@ public class Blocks extends Block {
     public static final StepSound stepSoundLantern = new StepSoundLantern("Lantern", 1.0f, 1.0f);
     public static final StepSound stepSoundSweetBerryBush = new StepSoundSweetBerryBush("sweetBerryBush", 1.0f, 1.0f);
     public static final StepSound stepSoundSlime = new StepSoundSliem("slime", 1.0f, 1.0f);
+    public static final StepSound stepSoundCaveVines = new StepSoundCaveVines("caveVines", 1.0f, 1.0f);
+    public static final StepSound stepSoundFungus = new StepSoundFungus("fungus", 1.0f, 1.0f);
+    public static final StepSound stepSoundHoneyBlock = new StepSoundHoneyBlock("honey_block", 1.0f, 1.0f);
 
     public static final Block grindStone = new BlockGrindstone(getNextBlockID());
     public static final Block bigGrass = new BlockBigGrass(getNextBlockID(), "bigGrass").setHardness(0.02F).setCushioning(0.2F).setStepSound(soundGrassFootstep);
     public static final Block sweetBerryBush = new BlockSweetBerry(getNextBlockID());
+    public static final Block beetrootCrop = new BlockBeetrootCrop(getNextBlockID());
+    public static final Block glowBerryVine = new BlockGlowBerryVine(getNextBlockID());
 
-    public static final Block copperChain = new BlockChain(getNextBlockID(), Material.copper);
-    public static final Block silverChain = new BlockChain(getNextBlockID(), Material.silver);
-    public static final Block goldenChain = new BlockChain(getNextBlockID(), Material.gold);
-    public static final Block ironChain = new BlockChain(getNextBlockID(), Material.iron);
-    public static final Block ancientChain = new BlockChain(getNextBlockID(), Material.ancient_metal);
-    public static final Block mithrilChain = new BlockChain(getNextBlockID(), Material.mithril);
-    public static final Block adamantiumChain = new BlockChain(getNextBlockID(), Material.adamantium);
+    public static final Block copperChain = new BlockChain(getNextBlockID(), Material.copper)
+            .setUnlocalizedName("copper_chain");
+    public static final Block silverChain = new BlockChain(getNextBlockID(), Material.silver)
+            .setUnlocalizedName("silver_chain");
+    public static final Block goldenChain = new BlockChain(getNextBlockID(), Material.gold)
+            .setUnlocalizedName("golden_chain");
+    public static final Block ironChain = new BlockChain(getNextBlockID(), Material.iron)
+            .setUnlocalizedName("iron_chain");
+    public static final Block ancientChain = new BlockChain(getNextBlockID(), Material.ancient_metal)
+            .setUnlocalizedName("ancient_chain");
+    public static final Block mithrilChain = new BlockChain(getNextBlockID(), Material.mithril)
+            .setUnlocalizedName("mithril_chain");
+    public static final Block adamantiumChain = new BlockChain(getNextBlockID(), Material.adamantium)
+            .setUnlocalizedName("adamantium_chain");
 
     public static final Block campfire = new BlockCampfire(getNextBlockID(), 1.0f, true).setLightValue(0.6f);
     public static final Block extinguishedCampfire = new BlockCampfire(getNextBlockID(), 0f, false);
@@ -323,7 +335,7 @@ public class Blocks extends Block {
     public static final Block deadFireCoralFan = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:dead_fire_coral_fan").setUnlocalizedName("dead_fire_coral_fan").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
     public static final Block deadHornCoralFan = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:dead_horn_coral_fan").setUnlocalizedName("dead_horn_coral_fan").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
     public static final Block seaPickle = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:sea_pickle").setUnlocalizedName("sea_pickle").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
-    public static final Block kelp = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:kelp").setUnlocalizedName("kelp").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
+    public static final Block kelp = new BlockKelp(getNextBlockID()).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:kelp").setUnlocalizedName("kelp").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
     public static final Block kelpPlant = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:kelp_plant").setUnlocalizedName("kelp_plant").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
     public static final Block seagrass = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:seagrass").setUnlocalizedName("seagrass").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
     public static final Block tallSeagrassBottom = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:tall_seagrass_bottom").setUnlocalizedName("tall_seagrass_bottom").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
@@ -357,7 +369,7 @@ public class Blocks extends Block {
     public static final Block darkPrismarine = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(1.5F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:dark_prismarine").setUnlocalizedName("dark_prismarine").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block granite = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(1.5F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:granite").setUnlocalizedName("granite").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
     public static final Block hayBlock = new BlockSingleTexture(getNextBlockID(), Material.wood).setHardness(1.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setTextureName("futuremite:hay_block").setUnlocalizedName("hay_block").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block honeyBlock = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(1.5F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:honey_block").setUnlocalizedName("honey_block").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
+    public static final Block honeyBlock = new BlockHoney(getNextBlockID());
     public static final Block mossyCobblestone = Block.cobblestoneMossy;
     public static final Block mossyStoneBricks = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(1.5F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:mossy_stone_bricks").setUnlocalizedName("mossy_stone_bricks").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block netherBricks = Block.netherBrick;
@@ -427,14 +439,18 @@ public class Blocks extends Block {
     public static final Block largeAmethystBud = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:large_amethyst_bud").setUnlocalizedName("large_amethyst_bud").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks).setLightValue(0.4F);
 
     public static final Block bambooBlock = new BlockSingleTexture(getNextBlockID(), Material.wood).setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setTextureName("futuremite:bamboo_block").setUnlocalizedName("bamboo_block").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block beeNest = new BlockSixSided(getNextBlockID(), Material.wood, "bee_nest_bottom", "bee_nest_top", "bee_nest_front", "bee_nest_front", "bee_nest_side", "bee_nest_side").setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setUnlocalizedName("bee_nest").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block beehive = new BlockSixSided(getNextBlockID(), Material.wood, "beehive_bottom", "beehive_top", "beehive_front", "beehive_front", "beehive_side", "beehive_side").setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setUnlocalizedName("beehive").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
+    public static final Block beeNest = new BlockHoneyHive(getNextBlockID(), "bee_nest", "bee_nest_bottom",
+            "bee_nest_top", "bee_nest_front", "bee_nest_side", "bee_nest_front_honey")
+            .setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
+    public static final Block beehive = new BlockHoneyHive(getNextBlockID(), "beehive", "beehive_bottom",
+            "beehive_top", "beehive_front", "beehive_side", "beehive_front_honey")
+            .setCreativeTab(FutureMITECreativeTabs.tabFunctionalBlocks);
     public static final Block blastFurnace = new BlockSixSided(getNextBlockID(), Material.stone, "blast_furnace_bottom", "blast_furnace_top", "blast_furnace_front", "blast_furnace_front", "blast_furnace_side", "blast_furnace_side").setHardness(1.5F).setResistance(6.0F).setStepSound(soundStoneFootstep).setUnlocalizedName("blast_furnace").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block cartographyTable = new BlockTopBottomSide(getNextBlockID(), Material.wood, "cartography_table").setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setUnlocalizedName("cartography_table").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block carvedPumpkin = new BlockSixSided(getNextBlockID(), Material.stone, "pumpkin_top", "pumpkin_top", "pumpkin_side", "carved_pumpkin", "pumpkin_side", "pumpkin_side").setHardness(1.5F).setResistance(6.0F).setStepSound(soundStoneFootstep).setUnlocalizedName("carved_pumpkin").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block composter = new BlockFixedBoundsTopBottomSide(getNextBlockID(), Material.wood, "composter", 0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F).setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setUnlocalizedName("composter").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block crafter = new BlockSixSided(getNextBlockID(), Material.wood, "crafter_bottom", "crafter_top", "crafter_north", "crafter_south", "crafter_west", "crafter_east").setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setUnlocalizedName("crafter").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block crimsonFungus = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:crimson_fungus").setUnlocalizedName("crimson_fungus").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
+    public static final Block crimsonFungus = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(stepSoundFungus).setTextureName("futuremite:crimson_fungus").setUnlocalizedName("crimson_fungus").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
     public static final Block crimsonHyphae = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(1.5F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:crimson_hyphae").setUnlocalizedName("crimson_hyphae").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block crimsonNylium = new BlockTopBottomSide(getNextBlockID(), Material.stone, "crimson_nylium").setHardness(1.5F).setResistance(6.0F).setStepSound(soundStoneFootstep).setUnlocalizedName("crimson_nylium").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block crimsonPlanks = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(1.5F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:crimson_planks").setUnlocalizedName("crimson_planks").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
@@ -465,35 +481,35 @@ public class Blocks extends Block {
     public static final Block vault = new BlockSingleTexture(getNextBlockID(), Material.wood).setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setTextureName("futuremite:vault").setUnlocalizedName("vault").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
 
     public static final Block acaciaLeaves = new BlockNonOccluding(getNextBlockID(), Material.grass).setHardness(0.2F).setResistance(0.2F).setStepSound(soundGrassFootstep).setTextureName("futuremite:acacia_leaves").setUnlocalizedName("acacia_leaves").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
-    public static final Block blackShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:black_shulker_box").setUnlocalizedName("black_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block blueShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:blue_shulker_box").setUnlocalizedName("blue_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block brownShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:brown_shulker_box").setUnlocalizedName("brown_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
+    public static final BlockShulkerBox blackShulkerBox = new BlockShulkerBox(getNextBlockID(), "black_shulker_box", "black");
+    public static final BlockShulkerBox blueShulkerBox = new BlockShulkerBox(getNextBlockID(), "blue_shulker_box", "blue");
+    public static final BlockShulkerBox brownShulkerBox = new BlockShulkerBox(getNextBlockID(), "brown_shulker_box", "brown");
     public static final Block copperTrapdoor = new BlockModTrapDoor(getNextBlockID(), Material.copper, "futuremite:copper_trapdoor", "copper_trapdoor").setHardness(2.0F).setResistance(3.0F).setStepSound(soundMetalFootstep);
     public static final Block crimsonTrapdoor = new BlockModTrapDoor(getNextBlockID(), Material.wood, "futuremite:crimson_trapdoor", "crimson_trapdoor").setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep);
-    public static final Block cyanShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:cyan_shulker_box").setUnlocalizedName("cyan_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
+    public static final BlockShulkerBox cyanShulkerBox = new BlockShulkerBox(getNextBlockID(), "cyan_shulker_box", "cyan");
     public static final Block darkOakLeaves = new BlockNonOccluding(getNextBlockID(), Material.grass).setHardness(0.2F).setResistance(0.2F).setStepSound(soundGrassFootstep).setTextureName("futuremite:dark_oak_leaves").setUnlocalizedName("dark_oak_leaves").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
     public static final Block exposedCopperTrapdoor = new BlockModTrapDoor(getNextBlockID(), Material.copper, "futuremite:exposed_copper_trapdoor", "exposed_copper_trapdoor").setHardness(2.0F).setResistance(3.0F).setStepSound(soundMetalFootstep);
-    public static final Block grayShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:gray_shulker_box").setUnlocalizedName("gray_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block greenShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:green_shulker_box").setUnlocalizedName("green_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
+    public static final BlockShulkerBox grayShulkerBox = new BlockShulkerBox(getNextBlockID(), "gray_shulker_box", "gray");
+    public static final BlockShulkerBox greenShulkerBox = new BlockShulkerBox(getNextBlockID(), "green_shulker_box", "green");
     public static final Block ironTrapdoor = new BlockModTrapDoor(getNextBlockID(), Material.iron, "futuremite:iron_trapdoor", "iron_trapdoor").setHardness(2.0F).setResistance(3.0F).setStepSound(soundMetalFootstep);
     public static final Block jackOLantern = new BlockSingleTexture(getNextBlockID(), Material.wood).setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setTextureName("futuremite:jack_o_lantern").setUnlocalizedName("jack_o_lantern").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks).setLightValue(1.0F);
-    public static final Block lightBlueShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:light_blue_shulker_box").setUnlocalizedName("light_blue_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block lightGrayShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:light_gray_shulker_box").setUnlocalizedName("light_gray_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block limeShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:lime_shulker_box").setUnlocalizedName("lime_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block magentaShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:magenta_shulker_box").setUnlocalizedName("magenta_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
+    public static final BlockShulkerBox lightBlueShulkerBox = new BlockShulkerBox(getNextBlockID(), "light_blue_shulker_box", "light_blue");
+    public static final BlockShulkerBox lightGrayShulkerBox = new BlockShulkerBox(getNextBlockID(), "light_gray_shulker_box", "light_gray");
+    public static final BlockShulkerBox limeShulkerBox = new BlockShulkerBox(getNextBlockID(), "lime_shulker_box", "lime");
+    public static final BlockShulkerBox magentaShulkerBox = new BlockShulkerBox(getNextBlockID(), "magenta_shulker_box", "magenta");
     public static final Block mangroveLeaves = new BlockNonOccluding(getNextBlockID(), Material.grass).setHardness(0.2F).setResistance(0.2F).setStepSound(soundGrassFootstep).setTextureName("futuremite:mangrove_leaves").setUnlocalizedName("mangrove_leaves").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
-    public static final Block orangeShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:orange_shulker_box").setUnlocalizedName("orange_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
+    public static final BlockShulkerBox orangeShulkerBox = new BlockShulkerBox(getNextBlockID(), "orange_shulker_box", "orange");
     public static final Block oxidizedCopperTrapdoor = new BlockModTrapDoor(getNextBlockID(), Material.copper, "futuremite:oxidized_copper_trapdoor", "oxidized_copper_trapdoor").setHardness(2.0F).setResistance(3.0F).setStepSound(soundMetalFootstep);
-    public static final Block pinkShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:pink_shulker_box").setUnlocalizedName("pink_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block purpleShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:purple_shulker_box").setUnlocalizedName("purple_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block redShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:red_shulker_box").setUnlocalizedName("red_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block shulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:shulker_box").setUnlocalizedName("shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
+    public static final BlockShulkerBox pinkShulkerBox = new BlockShulkerBox(getNextBlockID(), "pink_shulker_box", "pink");
+    public static final BlockShulkerBox purpleShulkerBox = new BlockShulkerBox(getNextBlockID(), "purple_shulker_box", "purple");
+    public static final BlockShulkerBox redShulkerBox = new BlockShulkerBox(getNextBlockID(), "red_shulker_box", "red");
+    public static final BlockShulkerBox shulkerBox = new BlockShulkerBox(getNextBlockID(), "shulker_box", "");
     public static final Block strippedBambooBlock = new BlockSingleTexture(getNextBlockID(), Material.wood).setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setTextureName("futuremite:stripped_bamboo_block").setUnlocalizedName("stripped_bamboo_block").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block strippedCrimsonStem = new BlockTopSide(getNextBlockID(), Material.wood, "stripped_crimson_stem").setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setUnlocalizedName("stripped_crimson_stem").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block strippedWarpedStem = new BlockTopSide(getNextBlockID(), Material.wood, "stripped_warped_stem").setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setUnlocalizedName("stripped_warped_stem").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block structureBlockFm = new ModernStructureBlock(getNextBlockID(), "structure_block").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block twistingVines = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:twisting_vines").setUnlocalizedName("twisting_vines").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
-    public static final Block warpedFungus = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:warped_fungus").setUnlocalizedName("warped_fungus").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
+    public static final Block warpedFungus = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(stepSoundFungus).setTextureName("futuremite:warped_fungus").setUnlocalizedName("warped_fungus").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
     public static final Block warpedNylium = new BlockTopBottomSide(getNextBlockID(), Material.stone, "warped_nylium").setHardness(1.5F).setResistance(6.0F).setStepSound(soundStoneFootstep).setUnlocalizedName("warped_nylium").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
     public static final Block warpedPlanks = new BlockSingleTexture(getNextBlockID(), Material.wood).setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setTextureName("futuremite:warped_planks").setUnlocalizedName("warped_planks").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block warpedRoots = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:warped_roots").setUnlocalizedName("warped_roots").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
@@ -502,8 +518,8 @@ public class Blocks extends Block {
     public static final Block warpedWartBlock = new BlockSingleTexture(getNextBlockID(), Material.wood).setHardness(2.0F).setResistance(3.0F).setStepSound(soundWoodFootstep).setTextureName("futuremite:warped_wart_block").setUnlocalizedName("warped_wart_block").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
     public static final Block weatheredCopperTrapdoor = new BlockModTrapDoor(getNextBlockID(), Material.copper, "futuremite:weathered_copper_trapdoor", "weathered_copper_trapdoor").setHardness(2.0F).setResistance(3.0F).setStepSound(soundMetalFootstep);
     public static final Block weepingVines = new BlockCrossedSquares(getNextBlockID(), Material.vine).setHardness(0.0F).setResistance(0.0F).setStepSound(soundGrassFootstep).setTextureName("futuremite:weeping_vines").setUnlocalizedName("weeping_vines").setCreativeTab(FutureMITECreativeTabs.tabNaturalBlocks);
-    public static final Block whiteShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:white_shulker_box").setUnlocalizedName("white_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
-    public static final Block yellowShulkerBox = new BlockSingleTexture(getNextBlockID(), Material.stone).setHardness(2.0F).setResistance(6.0F).setStepSound(soundStoneFootstep).setTextureName("futuremite:yellow_shulker_box").setUnlocalizedName("yellow_shulker_box").setCreativeTab(FutureMITECreativeTabs.tabBuildingBlocks);
+    public static final BlockShulkerBox whiteShulkerBox = new BlockShulkerBox(getNextBlockID(), "white_shulker_box", "white");
+    public static final BlockShulkerBox yellowShulkerBox = new BlockShulkerBox(getNextBlockID(), "yellow_shulker_box", "yellow");
 
     public static final Block andesiteSlab = new BlockSingleTypeSlab(getNextBlockID(), Material.stone, andesite, 0).setUnlocalizedName("andesite_slab");
     public static final BlockDoubleSlab andesiteSlabDouble = new BlockDoubleSlab(getNextBlockID(), (BlockSlab) andesiteSlab);
@@ -765,6 +781,26 @@ public class Blocks extends Block {
     public static final Block sculkVein = modernSpecial(new SculkVeinBlock(getNextBlockID(), "sculk_vein"), "sculk_vein");
     public static final Block candle = modernSpecial(new CandleBlock(getNextBlockID(), "candle"), "candle");
     public static final Block whiteCandle = modernSpecial(new CandleBlock(getNextBlockID(), "white_candle"), "white_candle");
+    public static final Block glowBerryVineLit = new BlockGlowBerryVine(getNextBlockID(), true);
+
+    public static final BlockWoodSign oakHangingSignCeiling = new BlockWoodSign(getNextBlockID(), "oak", true, true);
+    public static final BlockWoodSign oakHangingSignWall = new BlockWoodSign(getNextBlockID(), "oak", false, true);
+    public static final BlockWoodSign birchSignPost = new BlockWoodSign(getNextBlockID(), "birch", true, false);
+    public static final BlockWoodSign birchSignWall = new BlockWoodSign(getNextBlockID(), "birch", false, false);
+    public static final BlockWoodSign jungleSignPost = new BlockWoodSign(getNextBlockID(), "jungle", true, false);
+    public static final BlockWoodSign jungleSignWall = new BlockWoodSign(getNextBlockID(), "jungle", false, false);
+    public static final BlockWoodSign spruceSignPost = new BlockWoodSign(getNextBlockID(), "spruce", true, false);
+    public static final BlockWoodSign spruceSignWall = new BlockWoodSign(getNextBlockID(), "spruce", false, false);
+    public static final BlockWoodSign birchHangingSignCeiling = new BlockWoodSign(getNextBlockID(), "birch", true, true);
+    public static final BlockWoodSign birchHangingSignWall = new BlockWoodSign(getNextBlockID(), "birch", false, true);
+    public static final BlockWoodSign jungleHangingSignCeiling = new BlockWoodSign(getNextBlockID(), "jungle", true, true);
+    public static final BlockWoodSign jungleHangingSignWall = new BlockWoodSign(getNextBlockID(), "jungle", false, true);
+    public static final BlockWoodSign spruceHangingSignCeiling = new BlockWoodSign(getNextBlockID(), "spruce", true, true);
+    public static final BlockWoodSign spruceHangingSignWall = new BlockWoodSign(getNextBlockID(), "spruce", false, true);
+    public static final BlockWoodSign oakHangingSignAttached = new BlockWoodSign(getNextBlockID(), "oak", true, true, true);
+    public static final BlockWoodSign birchHangingSignAttached = new BlockWoodSign(getNextBlockID(), "birch", true, true, true);
+    public static final BlockWoodSign jungleHangingSignAttached = new BlockWoodSign(getNextBlockID(), "jungle", true, true, true);
+    public static final BlockWoodSign spruceHangingSignAttached = new BlockWoodSign(getNextBlockID(), "spruce", true, true, true);
 
     protected Blocks(int par1, Material par2Material, BlockConstants constants) {
         super(par1, par2Material, constants);
@@ -789,6 +825,24 @@ public class Blocks extends Block {
 
     public static void registerItemBlocks(ItemRegistryEvent registryEvent) {
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, barrel);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, oakHangingSignAttached);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, birchHangingSignAttached);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, jungleHangingSignAttached);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, spruceHangingSignAttached);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, birchSignPost);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, birchSignWall);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, jungleSignPost);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, jungleSignWall);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, spruceSignPost);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, spruceSignWall);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, oakHangingSignCeiling);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, oakHangingSignWall);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, birchHangingSignCeiling);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, birchHangingSignWall);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, jungleHangingSignCeiling);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, jungleHangingSignWall);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, spruceHangingSignCeiling);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, spruceHangingSignWall);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, bigGrass);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, prismarineBlock);
         new ItemMultiTextureTile(prismarineBlock, prismarineBlock.getNames());
@@ -1339,6 +1393,8 @@ public class Blocks extends Block {
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, warpedSlab);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, warpedStairs);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, sweetBerryBush);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, beetrootCrop);
+        registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, glowBerryVine);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, blackBed);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, blueBed);
         registryEvent.registerItemBlock(FutureMITEStart.NameSpaceCompact, brownBed);

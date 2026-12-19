@@ -1,6 +1,7 @@
 package com.github.fly6ird.futuremite.world.gen;
 
 import com.github.fly6ird.futuremite.blocks.Blocks;
+import moddedmite.rustedironcore.api.event.Handlers;
 import net.minecraft.Block;
 import net.minecraft.Direction;
 import net.minecraft.World;
@@ -61,7 +62,7 @@ public class WorldGenCherryTrees extends WorldGenerator {
             }
             int radius = 0;
             var8 = world.getBlockId(x, y - 1, z);
-            if ((var8 == Block.grass.blockID || var8 == Block.dirt.blockID) && y < 256 - var6 - 1) {
+            if (Handlers.Plant.supportsTrees(Block.getBlock(var8), world.getBlockMetadata(x, y - 1, z)) && y < 256 - var6 - 1) {
                 int var15;
                 int var14;
                 int var13;

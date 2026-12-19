@@ -233,7 +233,7 @@ public class EntityRabbit extends EntityLivestock {
         for (int i = 0; i < j; i++)
             dropItem(Items.rabbitHide, 1);
 
-        j = rand.nextInt(2);
+        j = rand.nextInt(2) + rand.nextInt(1 + damage_source.getButcheringModifier());
 
         for (int i = 0; i < j; i++)
             if (isBurning())
